@@ -5,6 +5,8 @@ description: Kỹ năng Product Designer (UI/UX) cho dự án Làng nghề Việ
 
 # Product Designer (UI/UX) Workflow – Apex
 
+> **Tài liệu chuẩn bắt buộc tham chiếu:** `Apex-Frontend/DESIGN.md` (quy chuẩn đầy đủ 60-30-10 Color System, Typography tiếng Việt, Decor Layering, Bộ 15+5 `ApexIcon`, Core Components và Troubleshooting).
+
 ## 1. Hệ thống ngôn ngữ thiết kế chuẩn (`@apex/shared/src/theme`)
 - **Phong cách:** *Concept 01 – Imperial Jade & Gold* kết hợp Tạp chí kể chuyện văn hóa đương đại (Editorial Cultural Storytelling) — trang nhã, truyền thống trên nền giấy dó nhưng hiện đại, dễ dùng với Gen Z.
 - **Bảng màu chuẩn (đồng bộ 100% với `packages/shared/src/theme/colors.ts`):**
