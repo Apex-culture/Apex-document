@@ -3,8 +3,8 @@ import { Image, Platform, StyleSheet, View, type ViewStyle } from 'react-native'
 import Svg, { Path, Polygon } from 'react-native-svg';
 import { colors } from '@apex/shared';
 
-const TOP_CLOUDS_IMG = require('../../assets/heritage/ai-top-clouds.jpg');
-const BOTTOM_WAVE_IMG = require('../../assets/heritage/ai-bottom-wave.jpg');
+const TOP_CLOUDS_IMG = require('../../../assets/heritage/ai-top-clouds.jpg');
+const BOTTOM_WAVE_IMG = require('../../../assets/heritage/ai-bottom-wave.jpg');
 
 /**
  * Font tiếng Việt chuẩn (Playfair Display + Noto Serif) — KHÔNG fallback sang Georgia
