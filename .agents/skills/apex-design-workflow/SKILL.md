@@ -1,32 +1,35 @@
 ---
 name: apex-design-workflow
-description: Kỹ năng Product Designer (UI/UX) cho dự án Làng nghề Việt Nam (Apex). Kích hoạt khi phân rã màn hình MVP, thiết kế hệ thống màu/typography thủ công Việt, kiểm tra 4 trạng thái UI hoặc sinh UI/UX Prototype trên Antigravity/Figma (Gate 2).
+description: Kỹ năng Product Designer (UI/UX) cho dự án Làng nghề Việt Nam (Apex). Kích hoạt khi thiết kế màn hình cho Expo Mobile App (apps/mobile) hoặc Next.js Web Admin CMS (apps/web-admin), sử dụng Design Tokens từ @apex/shared (Concept Imperial Jade & Gold), kiểm tra 4 trạng thái UI hoặc tạo Prototype (Gate 2).
 ---
 
 # Product Designer (UI/UX) Workflow – Apex
 
-## 1. Hệ thống ngôn ngữ thiết kế (Visual Direction)
-- **Phong cách:** Tạp chí kể chuyện văn hóa đương đại (Editorial Cultural Storytelling) — mộc mạc, ấm áp nhưng trẻ trung hợp gu Gen Z.
-- **Bảng màu chuẩn:**
-  - Nền chính (Giấy dó / Kem ấm): `#FAF7F2`
-  - Màu nhấn di sản (Đất nung): `#B85042`
-  - Màu tiêu đề / tin cậy (Chàm cổ / Xanh rừng): `#1A3C6E` hoặc `#14533C`
-  - Chữ nội dung (Tương phản cao >= 4.5:1): `#1F2937`
-- **Ưu tiên thiết bị:** Mobile-first (375px–430px) cho người trẻ, đồng thời hỗ trợ Desktop rộng rõ nét cho Giáo viên trình chiếu trên lớp học.
+## 1. Hệ thống ngôn ngữ thiết kế chuẩn (`@apex/shared/src/theme`)
+- **Phong cách:** *Concept 01 – Imperial Jade & Gold* kết hợp Tạp chí kể chuyện văn hóa đương đại (Editorial Cultural Storytelling) — trang nhã, truyền thống trên nền giấy dó nhưng hiện đại, dễ dùng với Gen Z.
+- **Bảng màu chuẩn (đồng bộ 100% với `packages/shared/src/theme/colors.ts`):**
+  - **Jade Green (Primary CTA, active tab, map pin, quiz đúng):** `#17634B`
+  - **Deep Green (Tiêu đề serif, wordmark, điểm nhấn sâu):** `#183F32`
+  - **Heritage Gold (Huy hiệu, pill nổi bật, viền accent):** `#D6B85A` (nền mềm `#F6EBC9`)
+  - **Terracotta Brown (Điểm nhấn gốm/mộc thủ công):** `#A96F4C`
+  - **Dó Paper Cream (Nền chính):** `#FAF6E9` | **Parchment:** `#F3EBD3` | **Card White:** `#FFFDF5`
+  - **Chữ nội dung (WCAG >= 4.5:1):** `#1F2937` | **Phụ đề:** `#5C6660`
+- **Typography (`packages/shared/src/theme/typography.ts`):**
+  - Tiêu đề di sản (Serif): `Playfair Display`
+  - Nội dung, điều hướng, biểu mẫu (Sans-serif): `Inter`
 
-## 2. Danh sách 5 màn hình cốt lõi MVP (Không vẽ thêm màn hình ngoài scope)
-1. **Trang Khám phá & Bản đồ Di sản (`/`):** Thanh tìm kiếm tức thì (không cần đăng nhập) + Bản đồ Việt Nam gắn ghim 5–8 làng nghề + Bộ lọc vùng miền / loại nghề.
-2. **Trang Chi tiết Làng nghề (`/villages/[slug]`):** Ảnh/video banner, Dòng thời gian lịch sử (Timeline), Thẻ quy trình chế tác từng bước (Step-by-step), Từ điển thuật ngữ bật-tắt (Tooltip) và nguồn trích dẫn.
-3. **Trang Chân dung Nghệ nhân (`/artisans/[id]`):** Tiểu sử, video phỏng vấn có phụ đề tiếng Việt, huy hiệu *"Chủ thể di sản đã xác thực"* và địa chỉ xưởng nghề + lưu ý ứng xử văn hóa (tuyệt đối không có nút mua hàng).
-4. **Trang Quiz & Bộ sưu tập Huy hiệu (`/villages/[slug]/quiz` & `/profile`):** Giao diện hỏi đáp 5–7 câu kèm giải thích văn hóa ngay sau mỗi câu và màn hình mở khóa Huy hiệu Di sản.
-5. **Trang Admin CMS (`/admin`):** Quản lý CRUD Làng nghề, Nghệ nhân, Thuật ngữ, Quiz + bước Preview và checkbox bắt buộc `consent_verified`.
+## 2. Phân tách 2 ứng dụng giao diện trong `Apex-Frontend`
+1. **Mobile App (`apps/mobile` — Expo Router / React Native):** Dành cho Người trẻ (18–30), Giáo viên và Cộng tác viên/Nghệ nhân đóng góp.
+   - **Tabs chính (`app/(tabs)/`):** Trang chủ Khám phá (`index.tsx`), Bản đồ Di sản (`map.tsx`), Thư viện Số & Từ điển (`library.tsx`), Hồ sơ & Huy hiệu (`profile.tsx`).
+   - **Luồng chi tiết:** Chi tiết Làng nghề (`villages/[slug].tsx`), Quiz Di sản (`villages/[slug]/quiz.tsx`), Bộ thẻ học (`learning/[slug].tsx`), Chân dung Nghệ nhân (`artisans/[id].tsx`), Đóng góp tư liệu (`contribute/`), Đăng nhập tùy chọn (`(auth)/login.tsx`).
+2. **Web Admin CMS (`apps/web-admin` — Next.js App Router + Tailwind CSS):** Dành riêng cho Quản trị viên & Biên tập viên hiện trường.
+   - **Các trang (`src/app/`):** Tổng quan Dashboard (`/`), Quản lý Làng nghề (`/villages`), Quản lý Nghệ nhân kèm Preview & `consent_verified` (`/artisans`), Kiểm duyệt Đóng góp (`/moderation`), Ngân hàng Quiz & Từ điển (`/quizzes`), Đăng nhập Admin (`/login`).
 
-## 3. Checklist bắt buộc cho từng màn hình (DESIGN-1)
-Với mỗi màn hình, luôn chỉ rõ:
-- Mục đích màn hình và thành phần UI chính (navigation, cards, filters, CTAs).
-- Đủ **4 trạng thái UI**:
-  1. `Default / Loaded` (có đầy đủ dữ liệu)
+## 3. Checklist bắt buộc cho mọi màn hình (DESIGN-1)
+- Luôn dùng Design Tokens từ `@apex/shared` (không hardcode màu ngoài palette).
+- Đáp ứng đủ **4 trạng thái UI**:
+  1. `Loaded` (hiển thị đầy đủ nội dung & nguồn trích dẫn)
   2. `Loading` (skeleton mượt, không giật layout)
-  3. `Empty` (thông báo thân thiện + nút gợi ý quay lại/xóa bộ lọc)
+  3. `Empty` (thông báo thân thiện + nút xóa bộ lọc / quay lại)
   4. `Error` (thông báo lỗi rõ ràng + nút "Thử lại")
-- Luồng chuyển trang (Navigation flow) sau mỗi hành động của người dùng.
+- Không chứa bất kỳ nút thương mại điện tử nào; mọi trang nghệ nhân bắt buộc có nhãn ghi công `attribution_name` và lưu ý ứng xử văn hóa (`etiquette_notes`).
