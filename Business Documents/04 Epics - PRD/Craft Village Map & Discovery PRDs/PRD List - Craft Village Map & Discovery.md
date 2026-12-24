@@ -4,7 +4,7 @@
 > **Scope Baseline:** Streamlined 20-REQ Edition — 5 Epics, 3 Core Authenticated Roles (`Member`, `Artisan`, `Admin`) + `Guest`, 3 Sprints  
 > **Jira Epic:** `AV-3` — Craft Village Map & Discovery (`REQ_04` – `REQ_07`)  
 > **Repository Root:** `Apex-document/Business Documents/`  
-> **Last Updated:** 2026-12-23  
+> **Last Updated:** 2026-12-24  
 > **Document Purpose:** Master index of Product Requirements Documents (PRDs) under Epic `AV-3`, aligned with `PRD List - Social Feed & Community Sharing.md` as the Single Source of Truth for AI Coding Agents and Full-Stack Engineers across `Apex-Backend` and `Apex-Frontend`.
 
 ---

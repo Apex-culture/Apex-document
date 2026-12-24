@@ -8,7 +8,7 @@
 | **Priority / Sprint** | **Must** — Sprint 1 |
 | **Owner** | LN — Lê Minh Nhật (`minhnhatle218@gmail.com`) |
 | **Status** | Ready for Development |
-| **Version** | v1.0 (2026-12-23 — Aligned with 20-REQ / 3-Role Team Scope & `PRD-AV4-001` / `PRD-AV4-002`) |
+| **Version** | v1.0 (2026-12-24 — Standardized to English; aligned with 20-REQ / 3-Role Team Scope & `PRD-AV4-001` / `PRD-AV4-002`) |
 | **Target Repositories** | `Apex-Backend` (Express/Prisma/PostgreSQL), `Apex-Frontend` (Shared `HttpService` + UI) |
 
 ---
@@ -18,7 +18,7 @@
 Travelers planning a visit to a Vietnamese traditional craft village need verified, practical trip-preparation details in one place—history, exact address, opening hours, suggested duration, estimated cost, hands-on activities, and authentic community stories/reviews. Without a unified detail page, users jump between scattered blogs and cannot seamlessly launch an AI Trip Planner or bookmark villages for later.
 
 **Goal:** Deliver a comprehensive **Craft Village Detail Page** (`craft_villages`) that:
-- Presents complete cultural and trip-planning metadata clearly, with a **`"Verified"`** (*Đã xác thực*) badge when verified by Admin (`REQ_17`).
+- Presents complete cultural and trip-planning metadata clearly, with a **`"Verified"`** (`'Đã xác thực'`) badge when verified by Admin (`REQ_17`).
 - Provides 2 prominent quick-action buttons: **`"Plan Trip with AI"`** (opens AI Chatbot pre-loaded with this village's context) and **`"Save Village"`** (unified bookmarking synced with `REQ_12` / Profile `'Đã lưu'`).
 - Displays **community-shared posts and photos** tagged with this village below the info section.
 - Automatically increments **`view_count`** upon visit.

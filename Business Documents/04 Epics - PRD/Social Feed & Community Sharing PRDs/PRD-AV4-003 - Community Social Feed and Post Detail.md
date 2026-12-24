@@ -8,19 +8,19 @@
 | **Priority / Sprint** | **Must** — Sprint 1 |
 | **Owner** | LN — Lê Minh Nhật (`minhnhatle218@gmail.com`) |
 | **Status** | Ready for Development |
-| **Version** | v1.0 (2026-12-23 — Aligned with 20-REQ / 3-Role Team Scope & `PRD-AV4-001` / `PRD-AV4-002`) |
+| **Version** | v1.0 (2026-12-24 — Standardized to English; aligned with 20-REQ / 3-Role Team Scope & `PRD-AV4-001` / `PRD-AV4-002`) |
 | **Target Repositories** | `Apex-Backend` (Express/Prisma/PostgreSQL), `Apex-Frontend` (Shared `HttpService` + UI) |
 
 ---
 
 ## 1. Business Objective & Problem Statement
 
-In **Apex Culture (Mạng xã hội Làng nghề Truyền thống & AI Trip Planner)**, the Homepage is the primary entry point where travelers and craft enthusiasts discover living stories from real visits and verified artisans. Without a curated, sortable social feed, community knowledge remains buried and users lack a compelling bridge into Craft Village Detail pages (`REQ_07` / `AV-14`) and community discussions (`REQ_11` / `AV-18`).
+In **Apex Culture (Traditional Craft Village Social Network & AI Trip Planner)**, the Homepage is the primary entry point where travelers and craft enthusiasts discover living stories from real visits and verified artisans. Without a curated, sortable social feed, community knowledge remains buried and users lack a compelling bridge into Craft Village Detail pages (`REQ_07` / `AV-14`) and community discussions (`REQ_11` / `AV-18`).
 
 **Goal:** Deliver a fast, engaging **Social Feed** on the Homepage and a **Post Detail** view where:
 - **Guests**, **Members**, **Artisans**, and **Admins** can freely browse `PUBLISHED` posts (articles, photos, videos, experience stories) without signing in.
-- Users can sort posts by **Latest** (*Mới nhất*) or **Most Popular** (*Nổi bật nhất*), paginate smoothly with **"Load more"**, and click any post card to read its full content.
-- Verified **Artisan** posts are clearly distinguished with the **`"Artisan"`** (*Nghệ nhân* / *Nghệ nhân xác thực*) badge.
+- Users can sort posts by **Latest** (`'Mới nhất'`) or **Most Popular** (`'Nổi bật nhất'`), paginate smoothly with **"Load more"**, and click any post card to read its full content.
+- Verified **Artisan** posts are clearly distinguished with the **`"Artisan"`** (`'Nghệ nhân'` / `'Nghệ nhân xác thực'`) badge.
 
 ---
 
@@ -28,7 +28,7 @@ In **Apex Culture (Mạng xã hội Làng nghề Truyền thống & AI Trip Plan
 
 ### 2.1. In-Scope (Sprint 1 — `REQ_08` / `AV-15`)
 - Homepage Social Feed displaying `PUBLISHED` posts only.
-- Sorting toggle: **`Latest`** (*Mới nhất*) and **`Most Popular`** (*Nổi bật nhất*).
+- Sorting toggle: **`Latest`** (`'Mới nhất'`) and **`Most Popular`** (`'Nổi bật nhất'`).
 - Standardized **Post Card** showing:
   - Author display name & avatar (with **`"Artisan"`** badge if `author.is_verified_artisan === true` / `role === 'ARTISAN'`)
   - Timestamp (relative/formatted)
