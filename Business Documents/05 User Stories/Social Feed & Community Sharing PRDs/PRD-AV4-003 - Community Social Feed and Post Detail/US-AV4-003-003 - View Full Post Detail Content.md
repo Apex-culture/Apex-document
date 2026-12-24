@@ -1,4 +1,4 @@
-# US-AV4-003-003 — View Full Post Detail Content
+# US-AV4-003-003 — Xem toàn bộ nội dung Chi tiết Bài viết
 
 | Field | Value |
 | :--- | :--- |
@@ -6,66 +6,108 @@
 | **Parent PRD** | [PRD-AV4-003 - Community Social Feed and Post Detail](../../../04%20Epics%20-%20PRD/Social%20Feed%20%26%20Community%20Sharing%20PRDs/PRD-AV4-003%20-%20Community%20Social%20Feed%20and%20Post%20Detail.md) |
 | **REQ / Jira** | `REQ_08` / `AV-15` (Epic `AV-4`: Social Feed & Community Sharing — Sprint 1) |
 | **Priority** | P0 (**Must**) |
-| **Target Roles** | `Guest`, `Member`, `Artisan`, `Admin` |
+| **Target Roles** | **All Users** (`Guest`, `Member`, `Artisan`, `Admin` — Mở, không yêu cầu đăng nhập) |
 | **Owner** | LN — Lê Minh Nhật (`minhnhatle218@gmail.com`) |
-| **Dependencies** | `PRD-AV4-001` (`REQ_11` / `AV-18` Comments), `PRD-AV4-002` (`REQ_12` / `AV-19` Action Bar), `PRD-AV3-001` (`REQ_07` / `AV-14` Village Detail) |
+| **Dependencies** | `PRD-AV4-001` (`REQ_11` / `AV-18` Bình luận), `PRD-AV4-002` (`REQ_12` / `AV-19` Action Bar), `PRD-AV3-001` (`REQ_07` / `AV-14` Chi tiết làng nghề) |
 
 ---
 
 ## 1. User Story
 
-> **As a** user browsing the Social Feed or a Craft Village Detail page,  
-> **I want to** click any post card to open its full content, media, author details, village tags, action bar, and comments section,  
-> **So that** I can read the complete experience story and engage with the community.
+> **Là một** người dùng đang lướt bảng tin hoặc trang chi tiết làng nghề,  
+> **Tôi muốn** nhấn vào một thẻ bài viết để mở toàn bộ nội dung, hình ảnh/video, thông tin tác giả, tag làng nghề, thanh tương tác và phần bình luận,  
+> **Để** đọc trọn vẹn câu chuyện trải nghiệm và tương tác cùng cộng đồng.
 
 ---
 
-## 2. Business Rules
+## 2. Preconditions & Entry Points
+
+- **Entry Points:**
+  1. **Bảng tin trang chủ (`US-AV4-003-001`)** — nhấn vào bất kỳ Post Card nào.
+  2. **Trang Chi tiết Làng nghề (`US-AV3-001-003`)** — nhấn vào bài viết cộng đồng gắn tag làng nghề.
+  3. **Tab `'Đã lưu'` / `'Bài viết của tôi'` (`REQ_03`, `REQ_10`)** hoặc **liên kết chia sẻ công khai (`REQ_12`)**.
+- **Target Precondition:** Bài viết tồn tại với `status = 'PUBLISHED'`.
+- **Auth Context:** Hoạt động cho cả `Guest` và người dùng đã đăng nhập (`Member`, `Artisan`, `Admin`).
+
+---
+
+## 3. Business Rules
 
 | Rule ID | Category | Rule Description |
 | :--- | :--- | :--- |
-| **BR-01** | Full Content | Post Detail renders full `title`, untruncated `content`, full-resolution `media_urls` (photo gallery / video player), `Timestamp`, `Village` & `Region` tags, `Author` (with `"Artisan"` badge if `is_verified_artisan === true`), `likes_count`, and `comments_count`. |
-| **BR-02** | Integration Slots | Post Detail mounts the shared 3-button **Action Bar** (`REQ_12` / `PRD-AV4-002`: Like, Bookmark, Share) and the **Comments Section** (`REQ_11` / `PRD-AV4-001`). |
-| **BR-03** | Unpublished Guard | Accessing a non-existent post or a post whose status is NOT `PUBLISHED` (`DRAFT`, `PENDING`, `HIDDEN`, `REJECTED`) MUST return `404 NOT_FOUND`. |
-| **BR-04** | Navigation | Clicking the **`Village` tag** on Post Detail navigates to the corresponding Craft Village Detail page (`REQ_07` / `PRD-AV3-001`). |
-| **BR-05** | Privacy | Never expose author `email`, `phone`, `password_hash`, or `business_license_url`. |
+| **BR-01** | Nội dung đầy đủ | Hiển thị trọn vẹn `title`, `content` (không bị cắt), `media_urls` độ phân giải đầy đủ, `Timestamp`, tag `Village` & `Region`, `Author` (kèm badge **`Nghệ nhân`** nếu `is_verified_artisan === true`), `likes_count` và `comments_count`. |
+| **BR-02** | Khu vực tích hợp | Gắn thanh **3 nút tương tác** dùng chung (`REQ_12` / `PRD-AV4-002`: Thích, Lưu, Chia sẻ) và **Khu vực Bình luận** (`REQ_11` / `PRD-AV4-001`). |
+| **BR-03** | Chặn bài chưa xuất bản | Truy cập bài không tồn tại hoặc không phải `PUBLISHED` (`DRAFT`, `PENDING`, `HIDDEN`, `REJECTED`) bắt buộc trả `404 NOT_FOUND`. |
+| **BR-04** | Điều hướng chéo | Nhấn vào tag **Làng nghề** trên trang Chi tiết Bài viết sẽ điều hướng sang trang Chi tiết Làng nghề tương ứng (`REQ_07` / `PRD-AV3-001`). |
+| **BR-05** | Quyền riêng tư | Tuyệt đối không lộ `email`, `phone`, `password_hash`, `business_license_url` của tác giả. |
 
 ---
 
-## 3. Acceptance Criteria (Given – When – Then)
+## 4. User Flows
 
-### AC-1: Happy Path — Open Full Post Content
-- **Given** a user clicks a `PUBLISHED` Post Card from the Homepage feed (or tagged posts on a Craft Village Detail page)
-- **When** the Post Detail page loads `GET /api/v1/posts/:postId`
-- **Then** the user sees the full untruncated article/story, full media, Author (with `"Artisan"` badge if applicable), Timestamp, Village & Region tags, `likes_count`, `comments_count`, Action Bar (`REQ_12`), and Comments Section (`REQ_11`).
+### 4.1. Happy Path — Mở xem toàn bộ nội dung bài viết
+1. Người dùng nhấn vào một Post Card `PUBLISHED` trên trang chủ hoặc trong trang chi tiết làng nghề.
+2. Màn hình hiển thị skeleton trong khi tải toàn bộ nội dung bài viết.
+3. Giao diện render tiêu đề, nội dung đầy đủ không bị cắt, media rõ nét, tác giả (kèm badge **`Nghệ nhân`** nếu có), thời gian đăng, tag Làng nghề & Vùng miền, bộ đếm tương tác, Action Bar (`REQ_12`) và Khu vực Bình luận (`REQ_11`).
 
-### AC-2: Cross-Navigation to Craft Village Detail
-- **Given** a user is viewing a Post Detail tagged with a craft village
-- **When** the user clicks the **Village tag**
-- **Then** the app navigates to that village's Detail Page (`REQ_07` / `PRD-AV3-001`).
+### 4.2. Alternate Flow — Điều hướng sang Chi tiết Làng nghề
+1. Người dùng nhấn vào **tag Làng nghề** trên trang Chi tiết Bài viết.
+2. Ứng dụng điều hướng sang trang Chi tiết Làng nghề tương ứng (`REQ_07` / `PRD-AV3-001`).
 
-### AC-3: Not Found / Unpublished Post (`404`)
-- **Given** a user navigates directly to a URL for a deleted, non-existent, or unpublished post
-- **When** `GET /api/v1/posts/:postId` returns `404 NOT_FOUND`
-- **Then** display a clear `"Không tìm thấy bài viết"` state with a button to return to the Homepage feed.
-
-### AC-4: Network / Server Error
-- **Given** the API fails with a network error or `5xx`
-- **When** loading Post Detail
-- **Then** display an Error State with a **Retry** button.
+### 4.3. Error Flows — Không tìm thấy (`404`) hoặc lỗi mạng
+1. **Bài không tồn tại / chưa xuất bản (`404`):** Hiển thị màn hình `"Không tìm thấy bài viết"` kèm nút quay lại bảng tin trang chủ.
+2. **Lỗi mạng / `5xx`:** Hiển thị Error State kèm nút **`Thử lại` (`Retry`)**.
 
 ---
 
-## 4. UI / UX States
+## 5. UI/UX Specification (`DESIGN.md` Aligned)
 
-- **Loading:** Skeleton layout for title, author row, media block, and body paragraphs.
-- **Loaded:** Clean readable layout with *Imperial Jade & Gold* tokens, media viewer, Action Bar, and Comments Section below.
-- **Empty / Not Found:** Friendly `404` view with back-to-feed CTA.
-- **Error:** Clear error message with **Retry** button.
+- **Bố cục & Màu sắc:** Thẻ `#FFFDF5` trên nền `#FAF6E9`, tiêu đề `Playfair Display` `#183F32`, nội dung dễ đọc, media tỷ lệ cân đối.
+- **Tích hợp:** Action Bar (`REQ_12`) và Khu vực Bình luận (`REQ_11`) đặt trực tiếp bên dưới nội dung bài viết.
+- **4 Required UI States:**
+  - **Loading:** Skeleton cho tiêu đề, dòng tác giả, khung media và đoạn văn nội dung.
+  - **Loaded:** Toàn bộ nội dung, media, Action Bar và khu vực Bình luận.
+  - **Empty / Not Found:** Giao diện `404` `"Không tìm thấy bài viết"` kèm nút quay lại trang chủ.
+  - **Error:** Thông báo lỗi rõ ràng kèm nút **`Thử lại`**.
 
 ---
 
-## 5. Technical Contract
+## 6. Acceptance Criteria (`Given – When – Then`)
 
-- **Endpoint:** `GET /api/v1/posts/:postId` (`optionalAuth`)
-- **Errors:** `404 NOT_FOUND`, `500 INTERNAL_ERROR`
+1. **AC-01 (Happy Path — Mở xem toàn bộ nội dung bài viết):**  
+   **Given** người dùng nhấn vào 1 Post Card `PUBLISHED` trên trang chủ hoặc trang chi tiết làng nghề,  
+   **When** trang Chi tiết Bài viết tải xong,  
+   **Then** hiển thị toàn bộ nội dung không bị cắt, media đầy đủ, tác giả (kèm badge **`Nghệ nhân`** nếu có), thời gian đăng, tag Làng nghề & Vùng miền, `likes_count`, `comments_count`, Action Bar (`REQ_12`) và khu vực Bình luận (`REQ_11`).
+
+2. **AC-02 (Điều hướng sang Chi tiết Làng nghề):**  
+   **Given** người dùng đang đọc 1 bài viết gắn tag làng nghề,  
+   **When** người dùng nhấn vào **tag Làng nghề**,  
+   **Then** ứng dụng điều hướng sang trang Chi tiết Làng nghề (`REQ_07` / `PRD-AV3-001`).
+
+3. **AC-03 (Không tìm thấy / bài chưa xuất bản — `404`):**  
+   **Given** người dùng truy cập URL của bài đã xóa, không tồn tại hoặc chưa `PUBLISHED`,  
+   **When** hệ thống trả `404 NOT_FOUND`,  
+   **Then** hiển thị màn hình `"Không tìm thấy bài viết"` kèm nút quay lại bảng tin trang chủ.
+
+4. **AC-04 (Lỗi mạng / Server Error):**  
+   **Given** API lỗi mạng hoặc `5xx`,  
+   **When** đang tải trang Chi tiết Bài viết,  
+   **Then** hiển thị Error State kèm nút **`Thử lại`**.
+
+5. **AC-05 (Bảo vệ quyền riêng tư tác giả):**  
+   **Given** bất kỳ người dùng nào mở trang Chi tiết Bài viết,  
+   **When** dữ liệu tác giả được hiển thị,  
+   **Then** không lộ `email`, `phone`, `password_hash`, hay `business_license_url`.
+
+---
+
+## 7. QA Test Scenarios Matrix
+
+| Test ID | Scenario | Expected Result |
+| :--- | :--- | :--- |
+| `TC-PDT-01` | Nhấn Post Card `PUBLISHED` từ trang chủ | Hiện đủ tiêu đề, nội dung đầy đủ, media, tác giả, tag, Action Bar & Bình luận |
+| `TC-PDT-02` | Bài viết của Nghệ nhân xác thực | Hiển thị badge **`Nghệ nhân`** bên cạnh tên tác giả |
+| `TC-PDT-03` | Nhấn vào tag Làng nghề trên trang chi tiết | Điều hướng đúng sang trang Chi tiết Làng nghề (`PRD-AV3-001`) |
+| `TC-PDT-04` | Truy cập URL của bài `DRAFT` / `HIDDEN` / ID sai | Hiện màn hình `404` `"Không tìm thấy bài viết"` + nút quay lại |
+| `TC-PDT-05` | Giả lập lỗi mạng / `5xx` khi tải bài viết | Hiện Error State kèm nút **`Thử lại`** |
+| `TC-PDT-06` | Kiểm tra dữ liệu tác giả hiển thị | Không có thông tin nhạy cảm (`email`, `phone`, v.v.) |

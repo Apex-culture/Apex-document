@@ -1,129 +1,130 @@
-# PRD-AV3-001 — Craft Village Detail and Trip Preparation
+# PRD-AV3-001 — Chi tiết Làng nghề & Chuẩn bị Chuyến đi (Craft Village Detail and Trip Preparation)
 
-| Field | Value |
+| Trường thông tin | Giá trị |
 | :--- | :--- |
 | **PRD ID** | `PRD-AV3-001` |
 | **Epic** | `AV-3` — Craft Village Map & Discovery |
-| **Requirement / Jira** | `REQ_07` / `AV-14` — *"As a user, I want to view complete details of a craft village (history, address, opening hours, hands-on activities, estimated cost, and community reviews) to prepare for my trip."* |
-| **Priority / Sprint** | **Must** — Sprint 1 |
-| **Owner** | LN — Lê Minh Nhật (`minhnhatle218@gmail.com`) |
-| **Status** | Ready for Development |
-| **Version** | v1.0 (2026-12-23 — Aligned with 20-REQ / 3-Role Team Scope & `PRD-AV4-001` / `PRD-AV4-002`) |
-| **Target Repositories** | `Apex-Backend` (Express/Prisma/PostgreSQL), `Apex-Frontend` (Shared `HttpService` + UI) |
+| **Requirement / Jira** | `REQ_07` / `AV-14` — *"Là người dùng, tôi muốn xem đầy đủ thông tin chi tiết của một làng nghề (lịch sử, địa chỉ, giờ mở cửa, hoạt động trải nghiệm, chi phí dự kiến và đánh giá cộng đồng) để chuẩn bị cho chuyến đi."* |
+| **Ưu tiên / Sprint** | **Must** — Sprint 1 (22/12 – 29/12/2026) |
+| **Phụ trách (Owner)** | LN — Lê Minh Nhật (`minhnhatle218@gmail.com`) |
+| **Trạng thái** | Ready for Development |
+| **Phiên bản** | v2.0 (2026-12-24 — Chuyển sang tiếng Việt & đồng bộ với `RFP v2.1` và `Persona` mới nhất) |
+| **Repository liên quan** | `Apex-Backend` (Express/Prisma/PostgreSQL), `Apex-Frontend` (Shared `HttpService` + UI) |
 
 ---
 
-## 1. Business Objective & Problem Statement
+## 1. Mục tiêu Nghiệp vụ & Bài toán
 
-Travelers planning a visit to a Vietnamese traditional craft village need verified, practical trip-preparation details in one place—history, exact address, opening hours, suggested duration, estimated cost, hands-on activities, and authentic community stories/reviews. Without a unified detail page, users jump between scattered blogs and cannot seamlessly launch an AI Trip Planner or bookmark villages for later.
+Người trẻ (18–30) muốn ghé thăm làng nghề truyền thống thường gặp khó khăn vì thông tin thực tế bị phân mảnh: thiếu giờ mở cửa, không rõ có được trải nghiệm làm nghề trực tiếp hay không, chi phí tham khảo khoảng bao nhiêu và không có đánh giá thật từ cộng đồng.
 
-**Goal:** Deliver a comprehensive **Craft Village Detail Page** (`craft_villages`) that:
-- Presents complete cultural and trip-planning metadata clearly, with a **`"Verified"`** (*Đã xác thực*) badge when verified by Admin (`REQ_17`).
-- Provides 2 prominent quick-action buttons: **`"Plan Trip with AI"`** (opens AI Chatbot pre-loaded with this village's context) and **`"Save Village"`** (unified bookmarking synced with `REQ_12` / Profile `'Đã lưu'`).
-- Displays **community-shared posts and photos** tagged with this village below the info section.
-- Automatically increments **`view_count`** upon visit.
+**Mục tiêu:** Cung cấp **trang chi tiết làng nghề toàn diện** (`craft_villages`) giúp người dùng:
+- Nắm đủ thông tin văn hóa + thông tin thực tế cho chuyến đi trong một màn hình, kèm huy hiệu **`Đã xác thực`** (`Verified`) khi đã được Admin kiểm chứng (`REQ_17`).
+- Thực hiện nhanh 2 hành động: **`Lập lịch trình với AI`** (*Plan Trip with AI* — mở Chatbot AI đã nạp sẵn ngữ cảnh làng nghề từ DB) và **`Lưu làng nghề`** (*Save Village* — đồng bộ với hệ thống Bookmark `REQ_12` / tab **`Đã lưu`**).
+- Xem các **bài viết & hình ảnh cộng đồng** gắn tag làng nghề này ngay bên dưới.
+- Tự động tăng **lượt xem (`view_count`)** mỗi khi truy cập.
 
 ---
 
-## 2. Scope Definition
+## 2. Phạm vi (Scope)
 
 ### 2.1. In-Scope (Sprint 1 — `REQ_07` / `AV-14`)
-- Display complete village details:
-  - `Cover Image`
-  - `Village Name`
-  - **`"Verified"`** badge (only when `is_verified === true`)
-  - `History` (`history_timeline` / `overview`)
-  - `Address` & `Region`
-  - `Opening Hours`
-  - `Suggested Duration`
-  - `Estimated Cost` *(informational trip-planning estimate only)*
-  - List of `Hands-on Activities`
-- Quick-action buttons:
-  - **`"Plan Trip with AI"`**: opens AI Chatbot pre-loaded with this village's context (`village_id`, `slug`, `name`, `address`, `region`, `opening_hours`, `suggested_duration`, `estimated_cost`, `hands_on_activities`).
-  - **`"Save Village"`**: toggles bookmark via unified Bookmark API (`REQ_12` / `US-AV4-002-002`), prompting login for Guests.
-- Below the info section: display `PUBLISHED` **community-shared posts and photos** tagged with this village (`GET /api/v1/posts?village_id=:villageId`).
-- Automatically increment **`view_count`** on visit (`POST /api/v1/villages/:id/view`).
+- Hiển thị đầy đủ thông tin làng nghề:
+  - Ảnh bìa (`Cover Image`)
+  - Tên làng nghề (`Village Name`)
+  - Huy hiệu **`Đã xác thực`** (chỉ hiển thị khi `is_verified === true`)
+  - Lịch sử hình thành (`history_timeline` / `overview`)
+  - Địa chỉ (`Address`) & Vùng miền (`Region` — Bắc / Trung / Nam)
+  - Giờ mở cửa (`Opening Hours`)
+  - Thời lượng gợi ý (`Suggested Duration`)
+  - Chi phí dự kiến (`Estimated Cost` — *chỉ là thông tin tham khảo cho chuyến đi*)
+  - Danh sách hoạt động trải nghiệm thực tế (`Hands-on Activities`)
+- Hiển thị 2 nút hành động nhanh (**Quick Actions**):
+  - **`Lập lịch trình với AI`**: Mở AI Chatbot với ngữ cảnh làng nghề hiện tại được nạp sẵn (`village_id`, `slug`, `name`, `address`, `region`, `opening_hours`, `suggested_duration`, `estimated_cost`, `hands_on_activities`).
+  - **`Lưu làng nghề`**: Bật/tắt lưu làng nghề qua hệ thống Bookmark dùng chung (`REQ_12` / `US-AV4-002-002`); nhắc đăng nhập nếu là `Guest`.
+- Bên dưới phần thông tin: hiển thị các **bài viết & ảnh cộng đồng** ở trạng thái `PUBLISHED` được gắn tag với làng nghề này (`GET /api/v1/posts?village_id=:villageId`).
+- Tự động tăng **`view_count`** khi người dùng truy cập trang (`POST /api/v1/villages/:id/view`).
 
 ### 2.2. Out-of-Scope
-- Online ticket booking, tour checkout, e-commerce cart, or payment gateways.
-- Internal AI Chatbot conversation logic (owned by `REQ_14`–`REQ_15`; this PRD covers context handoff only).
-- Writing comments directly on a village page without a post (per `PRD-AV4-001`, comments live under tagged posts).
+- Đặt vé trực tuyến, đặt tour, giỏ hàng, thanh toán hay mã giảm giá.
+- Logic hội thoại nội bộ bên trong AI Chatbot (thuộc `REQ_14` – `REQ_15`; PRD này chỉ đặc tả việc truyền context khi mở Chatbot).
+- Bình luận trực tiếp trên trang làng nghề không qua bài viết (theo `PRD-AV4-001`, bình luận nằm dưới các bài viết gắn tag làng nghề).
 
 ---
 
-## 3. Target Users & Permissions Matrix
+## 3. Phân quyền Người dùng (Permissions Matrix)
 
-| Capability | Guest (Unauthenticated) | Member (`MEMBER`) | Artisan (`ARTISAN`) | Admin (`ADMIN`) |
+| Tính năng | Guest (Chưa đăng nhập) | Member (`MEMBER`) | Artisan (`ARTISAN`) | Admin (`ADMIN`) |
 | :--- | :---: | :---: | :---: | :---: |
-| View Craft Village Detail page (`PUBLISHED`) | ✅ | ✅ | ✅ | ✅ |
-| View tagged community posts & photos | ✅ | ✅ | ✅ | ✅ |
-| Increment `view_count` upon visit | ✅ | ✅ | ✅ | ✅ |
-| Click `"Plan Trip with AI"` | ✅ *(Configurable)* | ✅ | ✅ | ✅ |
-| Click `"Save Village"` (Bookmark toggle) | ❌ *(Login Prompt)* | ✅ | ✅ | ✅ |
-| View `DRAFT` / hidden village | ❌ (`404`) | ❌ (`404`) | ❌ (`404`) | ❌ *(Via CMS `REQ_17`)* |
+| Xem chi tiết làng nghề (`PUBLISHED`) | ✅ | ✅ | ✅ | ✅ |
+| Xem bài viết & ảnh cộng đồng gắn tag | ✅ | ✅ | ✅ | ✅ |
+| Tự động tăng `view_count` khi vào trang | ✅ | ✅ | ✅ | ✅ |
+| Bấm **`Lập lịch trình với AI`** | ✅ *(Tùy cấu hình)* | ✅ | ✅ | ✅ |
+| Bấm **`Lưu làng nghề`** (Bookmark toggle) | ❌ *(Hiện popup đăng nhập)* | ✅ | ✅ | ✅ |
+| Xem làng nghề đang `DRAFT` / bị ẩn | ❌ (`404`) | ❌ (`404`) | ❌ (`404`) | ❌ *(Qua CMS `REQ_17`)* |
 
 ---
 
-## 4. End-to-End Business Flow
+## 4. Luồng Nghiệp vụ Tổng thể
 
 ```mermaid
 flowchart TD
-    A["User selects Craft Village from Map/List/Post Tag"] --> B["GET /api/v1/villages/:slug (optionalAuth)"]
-    B --> C{"Exists & PUBLISHED?"}
-    C -- "No" --> E404["Render 404 Not Found State"]
-    C -- "Yes" --> D["Render Village Detail:<br/>Cover, Name, Verified badge, History, Address, Region,<br/>Opening Hours, Duration, Estimated Cost, Hands-on Activities"]
-    D --> V["Fire-and-forget: POST /api/v1/villages/:id/view<br/>(Increment view_count; failure must not break page)"]
-    D --> P["GET /api/v1/posts?village_id=:id<br/>Render tagged Community Posts & Photos"]
-    D --> ACT{"Quick Action Click"}
-    ACT -- "'Plan Trip with AI'" --> AI["Open AI Chatbot pre-loaded with village context (REQ_14)"]
-    ACT -- "'Save Village'" --> BM{"Authenticated?"}
-    BM -- "No (Guest)" --> LP["Show Login Prompt Modal -> REQ_02"]
-    BM -- "Yes" --> TOG["Toggle Bookmark (REQ_12 / US-AV4-002-002)"]
+    A["Người dùng chọn làng nghề từ Bản đồ / Danh sách / Tag bài viết"] --> B["GET /api/v1/villages/:slug (optionalAuth)"]
+    B --> C{"Tồn tại & PUBLISHED?"}
+    C -- "Không" --> E404["Hiển thị trạng thái 404 Không tìm thấy"]
+    C -- "Có" --> D["Hiển thị chi tiết làng nghề:<br/>Ảnh bìa, Tên, badge Đã xác thực, Lịch sử, Địa chỉ, Vùng miền,<br/>Giờ mở cửa, Thời lượng, Chi phí dự kiến, Hoạt động trải nghiệm"]
+    D --> V["Gọi nền: POST /api/v1/villages/:id/view<br/>(Tăng view_count; lỗi không làm hỏng trang)"]
+    D --> P["GET /api/v1/posts?village_id=:id<br/>Hiển thị bài viết & ảnh cộng đồng gắn tag"]
+    D --> ACT{"Thao tác nút hành động nhanh"}
+    ACT -- "'Lập lịch trình với AI'" --> AI["Mở AI Chatbot nạp sẵn ngữ cảnh làng nghề (REQ_14)"]
+    ACT -- "'Lưu làng nghề'" --> BM{"Đã đăng nhập?"}
+    BM -- "Chưa (Guest)" --> LP["Hiện popup Đăng nhập -> REQ_02"]
+    BM -- "Rồi" --> TOG["Bật/tắt Bookmark (REQ_12 / US-AV4-002-002)"]
 ```
 
 ---
 
-## 5. Data Model Specification (`craft_villages` / `Village`)
+## 5. Đặc tả Dữ liệu (`craft_villages` / `Village`)
 
-> Fields to add/ensure on `craft_villages` (`Apex-Backend/prisma/schema.prisma` currently maps `Village` to `villages` without trip-prep fields):
+> Các trường cần bổ sung vào model `Village` (`Apex-Backend/prisma/schema.prisma` hiện chưa có các trường chuẩn bị chuyến đi):
 - `is_verified: Boolean @default(false)`
 - `address: String`
 - `opening_hours: String?`
 - `suggested_duration: String?`
-- `estimated_cost: String?` *(informational trip estimate only — NOT e-commerce pricing)*
-- `hands_on_activities: Json @default("[]")` *(array of activity titles/descriptions)*
+- `estimated_cost: String?` *(chỉ là chi phí tham khảo chuyến đi — KHÔNG phải giá bán lẻ)*
+- `hands_on_activities: Json @default("[]")` *(danh sách hoạt động trải nghiệm)*
 - `view_count: Int @default(0)`
-- Personalized flag returned by API (`optionalAuth`): `is_bookmarked: boolean` (always `false` for `Guest`).
+- Cờ cá nhân hóa trả về từ API (`optionalAuth`): `is_bookmarked: boolean` (mặc định `false` với `Guest`).
 
 ---
 
-## 6. REST API Contract Summary (`/api/v1`)
+## 6. Tóm tắt Hợp đồng API (`/api/v1`)
 
-| Method | Path | Auth | Description |
+| Method | Path | Auth | Mô tả |
 | :--- | :--- | :--- | :--- |
-| `GET` | `/api/v1/villages/:slug` | `optionalAuth` | Fetch full `PUBLISHED` village detail including trip-prep metadata, `view_count`, and `is_bookmarked`. |
-| `POST` | `/api/v1/villages/:id/view` | `optionalAuth` | Atomically increment `view_count` (`+1`). Errors do not block UI rendering. |
-| `GET` | `/api/v1/posts?village_id=:id&page=1&limit=10` | `optionalAuth` | Fetch `PUBLISHED` community posts and photos tagged with this village (`REQ_08`). |
-| `POST` | `/api/v1/bookmarks/toggle` *(or `/api/v1/explorer/saved/villages/:villageId`)* | `requireAuth` | Unified `"Save Village"` bookmark toggle aligned with `PRD-AV4-002` (`REQ_12`). |
+| `GET` | `/api/v1/villages/:slug` | `optionalAuth` | Lấy đầy đủ thông tin làng nghề `PUBLISHED`, kèm metadata chuyến đi, `view_count` và `is_bookmarked`. |
+| `POST` | `/api/v1/villages/:id/view` | `optionalAuth` | Tăng nguyên tử `view_count` (`+1`). Lỗi không chặn việc hiển thị trang. |
+| `GET` | `/api/v1/posts?village_id=:id&page=1&limit=10` | `optionalAuth` | Lấy bài viết & ảnh cộng đồng `PUBLISHED` gắn tag làng nghề (`REQ_08`). |
+| `POST` | `/api/v1/bookmarks/toggle` *(hoặc `/api/v1/explorer/saved/villages/:villageId`)* | `requireAuth` | Bật/tắt lưu làng nghề đồng bộ với `PRD-AV4-002` (`REQ_12`). |
 
 ---
 
-## 7. User Stories Registry
+## 7. Danh sách User Stories
 
-| Story ID | Title | Priority | Linked File |
+| Story ID | Tên User Story | Ưu tiên | File liên kết |
 | :--- | :--- | :---: | :--- |
-| `US-AV3-001-001` | View Craft Village Detail Information | Must | [US-AV3-001-001](../../05%20User%20Stories/Craft%20Village%20Map%20%26%20Discovery%20PRDs/PRD-AV3-001%20-%20Craft%20Village%20Detail%20and%20Trip%20Preparation/US-AV3-001-001%20-%20View%20Craft%20Village%20Detail%20Information.md) |
-| `US-AV3-001-002` | Quick Actions Plan Trip with AI and Save Village | Must | [US-AV3-001-002](../../05%20User%20Stories/Craft%20Village%20Map%20%26%20Discovery%20PRDs/PRD-AV3-001%20-%20Craft%20Village%20Detail%20and%20Trip%20Preparation/US-AV3-001-002%20-%20Quick%20Actions%20Plan%20Trip%20with%20AI%20and%20Save%20Village.md) |
-| `US-AV3-001-003` | View Tagged Community Posts and Increment View Count | Must | [US-AV3-001-003](../../05%20User%20Stories/Craft%20Village%20Map%20%26%20Discovery%20PRDs/PRD-AV3-001%20-%20Craft%20Village%20Detail%20and%20Trip%20Preparation/US-AV3-001-003%20-%20View%20Tagged%20Community%20Posts%20and%20Increment%20View%20Count.md) |
+| `US-AV3-001-001` | Xem đầy đủ thông tin chi tiết làng nghề | Must | [US-AV3-001-001](../../05%20User%20Stories/Craft%20Village%20Map%20%26%20Discovery%20PRDs/PRD-AV3-001%20-%20Craft%20Village%20Detail%20and%20Trip%20Preparation/US-AV3-001-001%20-%20View%20Craft%20Village%20Detail%20Information.md) |
+| `US-AV3-001-002` | Nút hành động nhanh: Lập lịch trình với AI & Lưu làng nghề | Must | [US-AV3-001-002](../../05%20User%20Stories/Craft%20Village%20Map%20%26%20Discovery%20PRDs/PRD-AV3-001%20-%20Craft%20Village%20Detail%20and%20Trip%20Preparation/US-AV3-001-002%20-%20Quick%20Actions%20Plan%20Trip%20with%20AI%20and%20Save%20Village.md) |
+| `US-AV3-001-003` | Xem bài viết cộng đồng gắn tag & Tự động tăng lượt xem | Must | [US-AV3-001-003](../../05%20User%20Stories/Craft%20Village%20Map%20%26%20Discovery%20PRDs/PRD-AV3-001%20-%20Craft%20Village%20Detail%20and%20Trip%20Preparation/US-AV3-001-003%20-%20View%20Tagged%20Community%20Posts%20and%20Increment%20View%20Count.md) |
 
 ---
 
-## 8. Non-Functional Requirements & Open Questions
+## 8. Yêu cầu Phi chức năng, Guardrails & Câu hỏi Mở
 
-- **Performance:** Detail page renders in < 3s on mid-range mobile / 4G; cover image lazy-loaded/CDN optimized.
-- **Accessibility:** WCAG >= 4.5:1 contrast using *Imperial Jade & Gold* tokens (`Apex-Frontend/DESIGN.md`); quick-action buttons >= `44×44px` touch target.
-- **Open Questions:**
-  - [ ] Confirm `view_count` deduplication strategy (increment every visit vs session/IP/user throttle).
-  - [ ] Confirm whether `"Plan Trip with AI"` is accessible to `Guest` or requires login (`REQ_14`).
-  - [ ] Confirm whether **community reviews** are represented solely by tagged `posts` (`REQ_08`/`REQ_09`) or a dedicated `reviews` entity later.
-  - [ ] Align exact bookmark endpoint path between `PRD-AV4-002` and `Apex-Backend` (`/api/v1/bookmarks` vs `/api/v1/explorer/saved/villages/:villageId`).
+- **Hiệu năng (KPI):** Tải trang chi tiết **< 2s** (và trên thiết bị di động/4G trung bình **< 3s**); ảnh bìa tối ưu CDN/lazy-load.
+- **Phi thương mại:** Tuyệt đối không có giỏ hàng, thanh toán, đặt vé trực tuyến hay mã giảm giá.
+- **Quyền riêng tư & Ghi công:** Tuân thủ **Nghị định 13/2023/NĐ-CP**; tôn trọng `consent_verified` và `attribution_name` đối với tư liệu nghệ nhân/cộng đồng.
+- **Khả năng truy cập (Accessibility):** Độ tương phản màu **WCAG >= 4.5:1**, dùng bảng màu *Imperial Jade & Gold* (`Apex-Frontend/DESIGN.md`); vùng chạm nút hành động nhanh tối thiểu `44×44px`.
+- **Câu hỏi mở cần chốt:**
+  - [ ] Cơ chế chống đếm trùng `view_count` (tăng mỗi lần mở trang hay giới hạn theo session/IP/user).
+  - [ ] Nút **`Lập lịch trình với AI`** có cho phép `Guest` sử dụng hay bắt buộc đăng nhập (`REQ_14`).
+  - [ ] Đồng nhất đường dẫn API bookmark giữa `PRD-AV4-002` và `Apex-Backend` (`/api/v1/bookmarks/toggle` hay `/api/v1/explorer/saved/villages/:villageId`).
