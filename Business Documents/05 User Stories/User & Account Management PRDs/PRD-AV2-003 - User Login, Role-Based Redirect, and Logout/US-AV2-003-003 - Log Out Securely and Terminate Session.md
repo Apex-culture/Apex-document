@@ -1,14 +1,14 @@
-# US-AV2-002-003 — Log Out Securely and Terminate Session
+# US-AV2-003-003 — Log Out Securely and Terminate Session
 
 | Field | Value |
 | :--- | :--- |
-| **User Story ID** | `US-AV2-002-003` |
-| **Parent PRD** | [PRD-AV2-002 - User Login, Role-Based Redirect, and Logout](../../../04%20Epics%20-%20PRD/User%20%26%20Account%20Management%20PRDs/PRD-AV2-002%20-%20User%20Login%2C%20Role-Based%20Redirect%2C%20and%20Logout.md) |
+| **User Story ID** | `US-AV2-003-003` |
+| **Parent PRD** | [PRD-AV2-003 - User Login, Role-Based Redirect, and Logout](../../../04%20Epics%20-%20PRD/User%20%26%20Account%20Management%20PRDs/PRD-AV2-003%20-%20User%20Login%2C%20Role-Based%20Redirect%2C%20and%20Logout.md) |
 | **REQ / Jira** | `REQ_02` / `AV-9` (Epic `AV-2`: User & Account Management — Sprint 1) |
 | **Priority** | P0 (**Must**) |
 | **Target Roles** | `Member`, `Artisan`, `Admin` |
 | **Owner** | MN — Manh Nguyen (`manh.nguyen@hodfords.com`) |
-| **Dependencies** | `US-AV2-002-001`, `US-AV2-002-002`, `refresh_tokens` table, `AV-29`–`AV-30` |
+| **Dependencies** | `US-AV2-003-001`, `US-AV2-003-002`, `refresh_tokens` table, `AV-29`–`AV-30` |
 
 ---
 

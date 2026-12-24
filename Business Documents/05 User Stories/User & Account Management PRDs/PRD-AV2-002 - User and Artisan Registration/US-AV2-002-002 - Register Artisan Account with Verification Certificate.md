@@ -1,9 +1,9 @@
-# US-AV2-001-002 — Register Artisan Account with Verification Certificate
+# US-AV2-002-002 — Register Artisan Account with Verification Certificate
 
 | Field | Value |
 | :--- | :--- |
-| **User Story ID** | `US-AV2-001-002` |
-| **Parent PRD** | [PRD-AV2-001 - User and Artisan Registration](../../../04%20Epics%20-%20PRD/User%20%26%20Account%20Management%20PRDs/PRD-AV2-001%20-%20User%20and%20Artisan%20Registration.md) |
+| **User Story ID** | `US-AV2-002-002` |
+| **Parent PRD** | [PRD-AV2-002 - User and Artisan Registration](../../../04%20Epics%20-%20PRD/User%20%26%20Account%20Management%20PRDs/PRD-AV2-002%20-%20User%20and%20Artisan%20Registration.md) |
 | **REQ / Jira** | `REQ_01` / `AV-8` (Epic `AV-2`: User & Account Management — Sprint 1) |
 | **Priority** | P0 (**Must**) |
 | **Target Roles** | `Guest` -> `Member` *(Pending `Artisan` verification)* |

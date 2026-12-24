@@ -1,8 +1,8 @@
-# PRD-AV2-002 — User Login, Role-Based Redirect, and Logout
+# PRD-AV2-003 — User Login, Role-Based Redirect, and Logout
 
 | Field | Value |
 | :--- | :--- |
-| **PRD ID** | `PRD-AV2-002` |
+| **PRD ID** | `PRD-AV2-003` |
 | **Epic** | `AV-2` — User & Account Management |
 | **Requirement / Jira** | `REQ_02` / `AV-9` — *"As a registered user, I want to log in with my email and password to access the system according to my permissions, and log out securely when finished."* |
 | **Priority / Sprint** | **Must** — Sprint 1 |
@@ -116,9 +116,9 @@ Aligned with `Apex-Backend/src/modules/auth/controllers/auth.controller.ts`:
 
 | Story ID | Title | Jira | Priority | Linked File |
 | :--- | :--- | :---: | :---: | :--- |
-| `US-AV2-002-001` | Log In with Email and Password | `AV-9` | Must | [US-AV2-002-001](../../05%20User%20Stories/User%20%26%20Account%20Management%20PRDs/PRD-AV2-002%20-%20User%20Login%2C%20Role-Based%20Redirect%2C%20and%20Logout/US-AV2-002-001%20-%20Log%20In%20with%20Email%20and%20Password.md) |
-| `US-AV2-002-002` | Role-Based Post-Login Redirect and Session Navigation | `AV-9` | Must | [US-AV2-002-002](../../05%20User%20Stories/User%20%26%20Account%20Management%20PRDs/PRD-AV2-002%20-%20User%20Login%2C%20Role-Based%20Redirect%2C%20and%20Logout/US-AV2-002-002%20-%20Role-Based%20Post-Login%20Redirect%20and%20Session%20Navigation.md) |
-| `US-AV2-002-003` | Log Out Securely and Terminate Session | `AV-9` | Must | [US-AV2-002-003](../../05%20User%20Stories/User%20%26%20Account%20Management%20PRDs/PRD-AV2-002%20-%20User%20Login%2C%20Role-Based%20Redirect%2C%20and%20Logout/US-AV2-002-003%20-%20Log%20Out%20Securely%20and%20Terminate%20Session.md) |
+| `US-AV2-003-001` | Log In with Email and Password | `AV-9` | Must | [US-AV2-003-001](../../05%20User%20Stories/User%20%26%20Account%20Management%20PRDs/PRD-AV2-003%20-%20User%20Login%2C%20Role-Based%20Redirect%2C%20and%20Logout/US-AV2-003-001%20-%20Log%20In%20with%20Email%20and%20Password.md) |
+| `US-AV2-003-002` | Role-Based Post-Login Redirect and Session Navigation | `AV-9` | Must | [US-AV2-003-002](../../05%20User%20Stories/User%20%26%20Account%20Management%20PRDs/PRD-AV2-003%20-%20User%20Login%2C%20Role-Based%20Redirect%2C%20and%20Logout/US-AV2-003-002%20-%20Role-Based%20Post-Login%20Redirect%20and%20Session%20Navigation.md) |
+| `US-AV2-003-003` | Log Out Securely and Terminate Session | `AV-9` | Must | [US-AV2-003-003](../../05%20User%20Stories/User%20%26%20Account%20Management%20PRDs/PRD-AV2-003%20-%20User%20Login%2C%20Role-Based%20Redirect%2C%20and%20Logout/US-AV2-003-003%20-%20Log%20Out%20Securely%20and%20Terminate%20Session.md) |
 
 ---
 

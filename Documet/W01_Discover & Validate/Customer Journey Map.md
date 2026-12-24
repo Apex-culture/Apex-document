@@ -9,13 +9,13 @@ This document outlines the three core user personas and their end-to-end journey
 
 ## 1. Young Adults (18–30) – Nguyen Minh Anh
 
-![Customer Persona & Journey Map - Young Adults](../images/persona-young-adults.png)
+![Customer Persona & Journey Map - Young Adults](../images/persona-members.png)
 
 ---
 
 ## 2. Teachers / Lecturers – Ms. Le Thu Ha
 
-![Customer Persona & Journey Map - Teachers & Lecturers](../images/persona-teachers.png)
+![Customer Persona & Journey Map - Teachers & Lecturers](../images/persona-contributers.png)
 
 ---
 

@@ -1,14 +1,14 @@
-# US-AV2-002-002 — Role-Based Post-Login Redirect and Session Navigation
+# US-AV2-003-002 — Role-Based Post-Login Redirect and Session Navigation
 
 | Field | Value |
 | :--- | :--- |
-| **User Story ID** | `US-AV2-002-002` |
-| **Parent PRD** | [PRD-AV2-002 - User Login, Role-Based Redirect, and Logout](../../../04%20Epics%20-%20PRD/User%20%26%20Account%20Management%20PRDs/PRD-AV2-002%20-%20User%20Login%2C%20Role-Based%20Redirect%2C%20and%20Logout.md) |
+| **User Story ID** | `US-AV2-003-002` |
+| **Parent PRD** | [PRD-AV2-003 - User Login, Role-Based Redirect, and Logout](../../../04%20Epics%20-%20PRD/User%20%26%20Account%20Management%20PRDs/PRD-AV2-003%20-%20User%20Login%2C%20Role-Based%20Redirect%2C%20and%20Logout.md) |
 | **REQ / Jira** | `REQ_02` / `AV-9` (Epic `AV-2`: User & Account Management — Sprint 1) |
 | **Priority** | P0 (**Must**) |
 | **Target Roles** | `Member`, `Artisan`, `Admin` |
 | **Owner** | MN — Manh Nguyen (`manh.nguyen@hodfords.com`) |
-| **Dependencies** | `US-AV2-002-001`, `REQ_08` (Homepage Feed), `REQ_20` (Admin Dashboard) |
+| **Dependencies** | `US-AV2-003-001`, `REQ_08` (Homepage Feed), `REQ_20` (Admin Dashboard) |
 
 ---
 

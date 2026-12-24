@@ -1,14 +1,14 @@
-# US-AV2-002-001 — Log In with Email and Password
+# US-AV2-003-001 — Log In with Email and Password
 
 | Field | Value |
 | :--- | :--- |
-| **User Story ID** | `US-AV2-002-001` |
-| **Parent PRD** | [PRD-AV2-002 - User Login, Role-Based Redirect, and Logout](../../../04%20Epics%20-%20PRD/User%20%26%20Account%20Management%20PRDs/PRD-AV2-002%20-%20User%20Login%2C%20Role-Based%20Redirect%2C%20and%20Logout.md) |
+| **User Story ID** | `US-AV2-003-001` |
+| **Parent PRD** | [PRD-AV2-003 - User Login, Role-Based Redirect, and Logout](../../../04%20Epics%20-%20PRD/User%20%26%20Account%20Management%20PRDs/PRD-AV2-003%20-%20User%20Login%2C%20Role-Based%20Redirect%2C%20and%20Logout.md) |
 | **REQ / Jira** | `REQ_02` / `AV-9` (Epic `AV-2`: User & Account Management — Sprint 1) |
 | **Priority** | P0 (**Must**) |
 | **Target Roles** | `Guest` -> `Member`, `Artisan`, `Admin` |
 | **Owner** | MN — Manh Nguyen (`manh.nguyen@hodfords.com`) |
-| **Dependencies** | `PRD-AV2-001` (`users` table), `AV-29`–`AV-30` (JWT Auth & FE `HttpService`) |
+| **Dependencies** | `PRD-AV2-002` (`users` table), `AV-29`–`AV-30` (JWT Auth & FE `HttpService`) |
 
 ---
 
@@ -44,7 +44,7 @@
 - **Given** a registered, active user enters valid `Email` and `Password`
 - **When** the user clicks **`"Log in"`** (or presses `Enter`)
 - **Then** the app calls `POST /api/v1/auth/login`, verifies the hashed password, identifies `users.role`, returns `200 OK` with `access_token`, `refresh_token`, and `user` profile
-- **And** triggers role-based redirection (`US-AV2-002-002`).
+- **And** triggers role-based redirection (`US-AV2-003-002`).
 
 ### AC-3: Invalid Credentials (`401`)
 - **Given** a user enters an unregistered email or incorrect password

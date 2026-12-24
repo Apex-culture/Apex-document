@@ -30,13 +30,19 @@
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | **PRD-AV3-001** | [PRD-AV3-001 - Craft Village Detail and Trip Preparation.md](./PRD-AV3-001%20-%20Craft%20Village%20Detail%20and%20Trip%20Preparation.md) | `REQ_07` | `AV-14` | **Must** | Sprint 1 | LN | • [US-AV3-001-001](../../05%20User%20Stories/Craft%20Village%20Map%20%26%20Discovery%20PRDs/PRD-AV3-001%20-%20Craft%20Village%20Detail%20and%20Trip%20Preparation/US-AV3-001-001%20-%20View%20Craft%20Village%20Detail%20Information.md)<br>• [US-AV3-001-002](../../05%20User%20Stories/Craft%20Village%20Map%20%26%20Discovery%20PRDs/PRD-AV3-001%20-%20Craft%20Village%20Detail%20and%20Trip%20Preparation/US-AV3-001-002%20-%20Quick%20Actions%20Plan%20Trip%20with%20AI%20and%20Save%20Village.md)<br>• [US-AV3-001-003](../../05%20User%20Stories/Craft%20Village%20Map%20%26%20Discovery%20PRDs/PRD-AV3-001%20-%20Craft%20Village%20Detail%20and%20Trip%20Preparation/US-AV3-001-003%20-%20View%20Tagged%20Community%20Posts%20and%20Increment%20View%20Count.md) |
 
-### 2.2. Sibling Requirements in Epic `AV-3` (Integration Context)
+### 2.2. PRDs Owned by `NA` — Nguyễn Thị Ngọc Anh — Sprint 1
 
-| REQ ID | Jira Story | Summary | Sprint | Relationship to `PRD-AV3-001` |
+| PRD ID | PRD Document | REQ ID | Jira Story | Priority | Sprint | Owner | Linked User Stories |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **PRD-AV3-002** | [PRD-AV3-002 - Interactive Craft Village Map.md](./PRD-AV3-002%20-%20Interactive%20Craft%20Village%20Map.md) | `REQ_06` | `AV-13` | **Must** | Sprint 1 | NA | • [US-AV3-002-001](../../05%20User%20Stories/Craft%20Village%20Map%20%26%20Discovery%20PRDs/PRD-AV3-002%20-%20Interactive%20Craft%20Village%20Map/US-AV3-002-001%20-%20Display%20Approved%20Craft%20Village%20Markers%20with%20Zoom%20and%20Pan.md)<br>• [US-AV3-002-002](../../05%20User%20Stories/Craft%20Village%20Map%20%26%20Discovery%20PRDs/PRD-AV3-002%20-%20Interactive%20Craft%20Village%20Map/US-AV3-002-002%20-%20Preview%20Village%20Quick%20Info%20Drawer%20and%20Navigate%20to%20Detail.md) |
+
+### 2.3. Sibling Requirements in Epic `AV-3` (Integration Context)
+
+| REQ ID | Jira Story | Summary | Sprint | Relationship to `PRD-AV3-001` & `PRD-AV3-002` |
 | :--- | :---: | :--- | :---: | :--- |
-| `REQ_04` – `REQ_06` | *(Epic `AV-3`)* | Search, filter, and browse `craft_villages` on interactive map | Sprint 1 | Navigates directly into the Craft Village Detail page (`PRD-AV3-001`). |
+| `REQ_04` – `REQ_05` | *(Epic `AV-3`)* | Search and filter `craft_villages` by Region & Craft Type | Sprint 1 | Synchronizes filtered markers on the Interactive Map (`PRD-AV3-002`) and navigates into Craft Village Detail (`PRD-AV3-001`). |
 
-### 2.3. Cross-Epic Dependencies
+### 2.4. Cross-Epic Dependencies
 
 | REQ / Jira | Epic | Dependency Impact |
 | :--- | :--- | :--- |

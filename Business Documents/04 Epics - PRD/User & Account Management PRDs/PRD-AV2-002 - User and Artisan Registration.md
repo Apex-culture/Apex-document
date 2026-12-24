@@ -1,8 +1,8 @@
-# PRD-AV2-001 — User and Artisan Registration
+# PRD-AV2-002 — User and Artisan Registration
 
 | Field | Value |
 | :--- | :--- |
-| **PRD ID** | `PRD-AV2-001` |
+| **PRD ID** | `PRD-AV2-002` |
 | **Epic** | `AV-2` — User & Account Management |
 | **Requirement / Jira** | `REQ_01` / `AV-7` & `AV-8` — *"As a new user, I want to register an account using my email, full name, and password so that I can publish posts, comment, save craft villages, and create experience itineraries."* / *"As an artisan, I want to register an account using my email, phone number, full name, password, craft village type, and upload an image of my business household registration certificate."* |
 | **Priority / Sprint** | **Must** — Sprint 1 |
@@ -41,7 +41,7 @@ To build a trustworthy cultural social network for Vietnamese traditional craft 
   - Hash password securely (`bcrypt` / `argon2`) before saving to `users`.
   - Always assign default `users.role = 'MEMBER'` at registration time (least-privilege security; `ARTISAN` role is granted only after Admin approval in `REQ_16`).
   - When Artisan option is selected, create a linked `artisan_profiles` record with `verification_status = 'PENDING'`, craft type/name, phone number, and uploaded `business_license_url`.
-- **Post-Registration Feedback:** Display a clear registration success message (noting pending Admin verification if Artisan was selected) and redirect to the **Login page** (`PRD-AV2-002`).
+- **Post-Registration Feedback:** Display a clear registration success message (noting pending Admin verification if Artisan was selected) and redirect to the **Login page** (`PRD-AV2-003`).
 
 ### 2.2. Out-of-Scope
 - Social OAuth login (Google/Facebook/Apple) and email OTP verification (deferred beyond Sprint 1 baseline).
@@ -123,9 +123,9 @@ Aligned with `Apex-Backend/prisma/schema.prisma`:
 
 | Story ID | Title | Jira | Priority | Linked File |
 | :--- | :--- | :---: | :---: | :--- |
-| `US-AV2-001-001` | Register New Member Account | `AV-7` | Must | [US-AV2-001-001](../../05%20User%20Stories/User%20%26%20Account%20Management%20PRDs/PRD-AV2-001%20-%20User%20and%20Artisan%20Registration/US-AV2-001-001%20-%20Register%20New%20Member%20Account.md) |
-| `US-AV2-001-002` | Register Artisan Account with Verification Certificate | `AV-8` | Must | [US-AV2-001-002](../../05%20User%20Stories/User%20%26%20Account%20Management%20PRDs/PRD-AV2-001%20-%20User%20and%20Artisan%20Registration/US-AV2-001-002%20-%20Register%20Artisan%20Account%20with%20Verification%20Certificate.md) |
-| `US-AV2-001-003` | Registration Form Validation and Duplicate Email Handling | `AV-7`, `AV-8` | Must | [US-AV2-001-003](../../05%20User%20Stories/User%20%26%20Account%20Management%20PRDs/PRD-AV2-001%20-%20User%20and%20Artisan%20Registration/US-AV2-001-003%20-%20Registration%20Form%20Validation%20and%20Duplicate%20Email%20Handling.md) |
+| `US-AV2-002-001` | Register New Member Account | `AV-7` | Must | [US-AV2-002-001](../../05%20User%20Stories/User%20%26%20Account%20Management%20PRDs/PRD-AV2-002%20-%20User%20and%20Artisan%20Registration/US-AV2-002-001%20-%20Register%20New%20Member%20Account.md) |
+| `US-AV2-002-002` | Register Artisan Account with Verification Certificate | `AV-8` | Must | [US-AV2-002-002](../../05%20User%20Stories/User%20%26%20Account%20Management%20PRDs/PRD-AV2-002%20-%20User%20and%20Artisan%20Registration/US-AV2-002-002%20-%20Register%20Artisan%20Account%20with%20Verification%20Certificate.md) |
+| `US-AV2-002-003` | Registration Form Validation and Duplicate Email Handling | `AV-7`, `AV-8` | Must | [US-AV2-002-003](../../05%20User%20Stories/User%20%26%20Account%20Management%20PRDs/PRD-AV2-002%20-%20User%20and%20Artisan%20Registration/US-AV2-002-003%20-%20Registration%20Form%20Validation%20and%20Duplicate%20Email%20Handling.md) |
 
 ---
 

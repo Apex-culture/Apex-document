@@ -1,14 +1,14 @@
-# US-AV2-001-001 — Register New Member Account
+# US-AV2-002-001 — Register New Member Account
 
 | Field | Value |
 | :--- | :--- |
-| **User Story ID** | `US-AV2-001-001` |
-| **Parent PRD** | [PRD-AV2-001 - User and Artisan Registration](../../../04%20Epics%20-%20PRD/User%20%26%20Account%20Management%20PRDs/PRD-AV2-001%20-%20User%20and%20Artisan%20Registration.md) |
+| **User Story ID** | `US-AV2-002-001` |
+| **Parent PRD** | [PRD-AV2-002 - User and Artisan Registration](../../../04%20Epics%20-%20PRD/User%20%26%20Account%20Management%20PRDs/PRD-AV2-002%20-%20User%20and%20Artisan%20Registration.md) |
 | **REQ / Jira** | `REQ_01` / `AV-7` (Epic `AV-2`: User & Account Management — Sprint 1) |
 | **Priority** | P0 (**Must**) |
 | **Target Roles** | `Guest` -> `Member` |
 | **Owner** | MN — Manh Nguyen (`manh.nguyen@hodfords.com`) |
-| **Dependencies** | `AV-29`–`AV-30` (BE Base & FE `HttpService`), `PRD-AV2-002` (Login Page redirect target) |
+| **Dependencies** | `AV-29`–`AV-30` (BE Base & FE `HttpService`), `PRD-AV2-003` (Login Page redirect target) |
 
 ---
 
