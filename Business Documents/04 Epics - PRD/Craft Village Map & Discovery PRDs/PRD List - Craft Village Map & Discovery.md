@@ -1,59 +1,61 @@
-# PRD List — Epic AV-3: Craft Village Map & Discovery
+# Danh mục PRD — Epic AV-3: Bản đồ & Khám phá Làng nghề (Craft Village Map & Discovery)
 
-> **Project:** Apex Culture — **Mạng xã hội Làng nghề Truyền thống & AI Trip Planner** (*Traditional Craft Village Social Network & AI Trip Planner*)  
-> **Scope Baseline:** Streamlined 20-REQ Edition — 5 Epics, 3 Core Authenticated Roles (`Member`, `Artisan`, `Admin`) + `Guest`, 3 Sprints  
+> **Dự án:** Apex Culture — **Nền tảng Khám phá, Trải nghiệm & Lập lịch trình AI cho Làng nghề Truyền thống Việt Nam** (*tương tự TripAdvisor / Riviu chuyên biệt cho làng nghề*)  
+> **Phạm vi:** Phiên bản tinh gọn **20 REQ** — 5 Epics, 3 vai trò đăng nhập cốt lõi (`Member`, `Artisan`, `Admin`) + `Guest`, **2 Sprints** (Sprint 1: 22/12 – 29/12/2026, Sprint 2: 30/12 – 05/01/2027)  
 > **Jira Epic:** `AV-3` — Craft Village Map & Discovery (`REQ_04` – `REQ_07`)  
-> **Repository Root:** `Apex-document/Business Documents/`  
-> **Last Updated:** 2026-12-24  
-> **Document Purpose:** Master index of Product Requirements Documents (PRDs) under Epic `AV-3`, aligned with `PRD List - Social Feed & Community Sharing.md` as the Single Source of Truth for AI Coding Agents and Full-Stack Engineers across `Apex-Backend` and `Apex-Frontend`.
+> **Thư mục gốc:** `Apex-document/Business Documents/`  
+> **Cập nhật lần cuối:** `2026-12-24` *(đã đồng bộ với `RFP v2.1` & `Persona` mới nhất của `ThuyTrang27` trên `origin/main`)*  
+> **Mục đích tài liệu:** Danh mục tổng hợp các PRD thuộc Epic `AV-3`, làm nguồn sự thật duy nhất (Single Source of Truth) cho AI Agent và đội ngũ Full-stack trên `Apex-Backend` và `Apex-Frontend`.
 
 ---
 
-## 1. Product Vision & Target Users (Aligned with Team Baseline)
+## 1. Tầm nhìn Sản phẩm & Vai trò Người dùng
 
-**Apex Culture** connects cultural travelers, local craft enthusiasts, and verified craft village artisans across Vietnam (North – Central – South). Under Epic `AV-3`, users search, filter, locate on an interactive map, and inspect complete `craft_villages` detail pages to prepare for real-world visits and launch AI-assisted itineraries.
+**Apex Culture** kết nối người trẻ đam mê trải nghiệm văn hóa, cộng tác viên sáng tạo nội dung và nghệ nhân/đại diện xưởng nghề trên khắp 3 miền Bắc – Trung – Nam. Trong Epic `AV-3`, người dùng tìm kiếm, lọc theo vùng miền/loại hình nghề, khám phá bản đồ tương tác và xem **trang chi tiết làng nghề đầy đủ** để chuẩn bị cho chuyến đi thực tế và mở nhanh trợ lý **AI Trip Planner** dùng dữ liệu thật từ bảng `craft_villages`.
 
-| Role | System Enum (`users.role`) | Core Capabilities in Epic `AV-3` |
+| Vai trò | Enum hệ thống (`users.role`) | Quyền hạn cốt lõi trong Epic `AV-3` |
 | :--- | :--- | :--- |
-| **Guest** | *(Unauthenticated)* | Browse/search/filter craft villages, view full Craft Village Detail pages, view tagged community posts, increment `view_count`, and click `"Plan Trip with AI"` (login policy configurable). Prompted to log in for `"Save Village"`. |
-| **Member** | `MEMBER` | All `Guest` capabilities + bookmark/unbookmark craft villages (`"Save Village"`, synced with `REQ_12` / Profile `'Đã lưu'`). |
-| **Artisan** | `ARTISAN` | All `Member` capabilities. |
-| **Admin** | `ADMIN` | All `Member` capabilities + manages `craft_villages` records & verification status via Web Admin CMS (`REQ_17`). |
+| **Guest** | *(Chưa đăng nhập)* | Tìm kiếm, lọc, xem bản đồ, xem chi tiết làng nghề, xem bài viết cộng đồng gắn tag, tăng `view_count`, bấm **`Lập lịch trình với AI`** *(tùy chính sách đăng nhập)*. Được nhắc đăng nhập khi bấm **`Lưu làng nghề`**. |
+| **Member** | `MEMBER` | Toàn bộ quyền của `Guest` + lưu/bỏ lưu làng nghề yêu thích (**`Lưu làng nghề`**, đồng bộ với `REQ_12` / tab **`Đã lưu`** trong hồ sơ cá nhân). |
+| **Artisan** | `ARTISAN` | Toàn bộ quyền của `Member` (nghệ nhân/đại diện xưởng đã xác minh có huy hiệu **`Nghệ nhân xác thực`**). |
+| **Admin** | `ADMIN` | Toàn bộ quyền của `Member` + quản lý dữ liệu `craft_villages` (tọa độ, giờ mở cửa, chi phí dự kiến, hoạt động trải nghiệm, trạng thái xác thực) qua CMS (`REQ_17`). |
+
+> **Lưu ý phạm vi (theo `RFP v2.1`):** Vai trò `Teacher`, tính năng `Quiz` / bài học / `Audio TTS` / `Offline PWA` / thương mại điện tử (giỏ hàng, thanh toán, đặt vé online) **KHÔNG** nằm trong phạm vi MVP.
 
 ---
 
-## 2. Epic `AV-3` (Craft Village Map & Discovery) Registry
+## 2. Danh sách PRD thuộc Epic `AV-3`
 
-### 2.1. PRDs Owned by `LN` — Lê Minh Nhật (`minhnhatle218@gmail.com`) — Sprint 1
+### 2.1. PRD do `LN` — Lê Minh Nhật (`minhnhatle218@gmail.com`) phụ trách (Sprint 1)
 
-| PRD ID | PRD Document | REQ ID | Jira Story | Priority | Sprint | Owner | Linked User Stories |
+| PRD ID | Tài liệu PRD | REQ ID | Jira Story | Ưu tiên | Sprint | Phụ trách | User Stories liên kết |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
 | **PRD-AV3-001** | [PRD-AV3-001 - Craft Village Detail and Trip Preparation.md](./PRD-AV3-001%20-%20Craft%20Village%20Detail%20and%20Trip%20Preparation.md) | `REQ_07` | `AV-14` | **Must** | Sprint 1 | LN | • [US-AV3-001-001](../../05%20User%20Stories/Craft%20Village%20Map%20%26%20Discovery%20PRDs/PRD-AV3-001%20-%20Craft%20Village%20Detail%20and%20Trip%20Preparation/US-AV3-001-001%20-%20View%20Craft%20Village%20Detail%20Information.md)<br>• [US-AV3-001-002](../../05%20User%20Stories/Craft%20Village%20Map%20%26%20Discovery%20PRDs/PRD-AV3-001%20-%20Craft%20Village%20Detail%20and%20Trip%20Preparation/US-AV3-001-002%20-%20Quick%20Actions%20Plan%20Trip%20with%20AI%20and%20Save%20Village.md)<br>• [US-AV3-001-003](../../05%20User%20Stories/Craft%20Village%20Map%20%26%20Discovery%20PRDs/PRD-AV3-001%20-%20Craft%20Village%20Detail%20and%20Trip%20Preparation/US-AV3-001-003%20-%20View%20Tagged%20Community%20Posts%20and%20Increment%20View%20Count.md) |
 
-### 2.2. Sibling Requirements in Epic `AV-3` (Integration Context)
+### 2.2. Các yêu cầu liền kề trong Epic `AV-3`
 
-| REQ ID | Jira Story | Summary | Sprint | Relationship to `PRD-AV3-001` |
+| REQ ID | Jira Story | Tóm tắt | Sprint | Quan hệ với `PRD-AV3-001` |
 | :--- | :---: | :--- | :---: | :--- |
-| `REQ_04` – `REQ_06` | *(Epic `AV-3`)* | Search, filter, and browse `craft_villages` on interactive map | Sprint 1 | Navigates directly into the Craft Village Detail page (`PRD-AV3-001`). |
+| `REQ_04` – `REQ_06` | `AV-11` – `AV-13` | Tìm kiếm, lọc theo vùng miền/loại hình nghề và bản đồ tương tác `craft_villages` | Sprint 1 | Điều hướng trực tiếp vào trang chi tiết làng nghề (`PRD-AV3-001`). |
 
-### 2.3. Cross-Epic Dependencies
+### 2.3. Phụ thuộc chéo giữa các Epic
 
-| REQ / Jira | Epic | Dependency Impact |
+| REQ / Jira | Epic | Tác động phụ thuộc |
 | :--- | :--- | :--- |
-| `REQ_08` / `AV-15` (LN) | Social Feed & Community Sharing | Renders the tagged community posts & photos below the village details using the shared Post Card component. |
-| `REQ_12` / `AV-19` (NT) | Social Feed & Community Sharing | Owns the unified Bookmark (`bookmarks`) & Share link flows (`US-AV4-002-002`, `US-AV4-002-003`) integrated into the `"Save Village"` button. |
-| `REQ_14` – `REQ_15` | AI Trip Planner | Receives pre-loaded village context when user clicks **`"Plan Trip with AI"`**. |
-| `REQ_17` | Content Management (CMS) | Admin creates/edits `craft_villages` data (`opening_hours`, `estimated_cost`, `hands_on_activities`, `is_verified`). |
-| `AV-29`, `AV-30` (HS) | Set up Project | Shared BE foundation (JWT, Prisma, PostgreSQL, `/api/v1` envelope) and FE `HttpService`. |
+| `REQ_08` / `AV-15` (LN) | Social Feed & Community Sharing | Hiển thị các bài viết và hình ảnh cộng đồng gắn tag làng nghề bằng component Post Card dùng chung. |
+| `REQ_12` / `AV-19` (NT) | Social Feed & Community Sharing | Quản lý luồng Bookmark (`bookmarks`) & Share dùng chung cho nút **`Lưu làng nghề`**. |
+| `REQ_14` – `REQ_15` | AI Trip Planner | Nhận ngữ cảnh làng nghề khi người dùng bấm **`Lập lịch trình với AI`** (dựa trên DB `craft_villages`, không dùng Vector DB/RAG phức tạp trong MVP). |
+| `REQ_17` | Content Management (CMS) | Admin quản trị dữ liệu gốc `craft_villages` (`opening_hours`, `estimated_cost`, `hands_on_activities`, `is_verified`). |
+| `AV-29`, `AV-30` (HS) | Set up Project | Nền tảng Backend (Docker, Prisma, PostgreSQL, seed 5–10 làng nghề mẫu, `/api/v1`) và FE `HttpService`. |
 
 ---
 
-## 3. Shared Engineering & Contract Standards
+## 3. Quy chuẩn Kỹ thuật Dùng chung
 
 1. **API Base Path:** `/api/v1` (Node.js + Express + TypeScript + Zod + Prisma ORM + PostgreSQL).
 2. **Response Envelope:**
-   - Success: `{ "success": true, "data": { ... }, "meta": { "page": 1, "limit": 20, "total": 42, "has_more": true } }`
-   - Error: `{ "success": false, "error": { "code": "...", "message": "...", "details": ... } }`
-3. **Auth Middleware:** `optionalAuth` for public reads (`GET` village detail, tagged posts); `requireAuth` for write mutations (`Save Village`, returns `401` / `403 ACCOUNT_LOCKED`).
-4. **UI/UX Tokens (`Apex-Frontend/DESIGN.md`):** *Imperial Jade & Gold* (`#FAF6E9`, `#FFFDF5`, `#17634B`, `#183F32`, `#D6B85A`, `#C0392B`). Every view handles all **4 UI states**: `Loading`, `Loaded`, `Empty`, `Error`.
-5. **Privacy (Decree 13/2023/ND-CP):** Public author projections on tagged posts expose only `{ id, full_name, avatar_url, role, is_verified_artisan }`.
+   - Thành công: `{ "success": true, "data": { ... }, "meta": { "page": 1, "limit": 20, "total": 42, "has_more": true } }`
+   - Lỗi: `{ "success": false, "error": { "code": "...", "message": "...", "details": ... } }`
+3. **Middleware xác thực:** `optionalAuth` cho thao tác đọc công khai (`GET` chi tiết làng nghề, bài viết gắn tag); `requireAuth` cho thao tác ghi (`Lưu làng nghề`, trả `401` / `403 ACCOUNT_LOCKED`).
+4. **UI/UX Tokens (`Apex-Frontend/DESIGN.md`):** *Imperial Jade & Gold* (`#FAF6E9`, `#FFFDF5`, `#17634B`, `#183F32`, `#D6B85A`, `#C0392B`). Đảm bảo đủ **4 trạng thái UI**: `Loading`, `Loaded`, `Empty`, `Error`.
+5. **Quyền riêng tư & Đạo đức (Nghị định 13/2023/NĐ-CP):** API công khai không lộ `email`, `phone`, `password_hash`, `business_license_url`; chỉ trả `{ id, full_name, avatar_url, role, is_verified_artisan }`. Tôn trọng `consent_verified` và `attribution_name` cho tư liệu nghệ nhân/cộng đồng.

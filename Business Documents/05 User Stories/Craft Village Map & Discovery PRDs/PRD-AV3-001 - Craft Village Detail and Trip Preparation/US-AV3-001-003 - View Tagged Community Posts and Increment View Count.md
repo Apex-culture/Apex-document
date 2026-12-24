@@ -1,73 +1,73 @@
-# US-AV3-001-003 — View Tagged Community Posts and Increment View Count
+# US-AV3-001-003 — Xem bài viết cộng đồng gắn tag & Tự động tăng lượt xem
 
-| Field | Value |
+| Trường thông tin | Giá trị |
 | :--- | :--- |
 | **User Story ID** | `US-AV3-001-003` |
-| **Parent PRD** | [PRD-AV3-001 - Craft Village Detail and Trip Preparation](../../../04%20Epics%20-%20PRD/Craft%20Village%20Map%20%26%20Discovery%20PRDs/PRD-AV3-001%20-%20Craft%20Village%20Detail%20and%20Trip%20Preparation.md) |
+| **PRD cha** | [PRD-AV3-001 - Craft Village Detail and Trip Preparation](../../../04%20Epics%20-%20PRD/Craft%20Village%20Map%20%26%20Discovery%20PRDs/PRD-AV3-001%20-%20Craft%20Village%20Detail%20and%20Trip%20Preparation.md) |
 | **REQ / Jira** | `REQ_07` / `AV-14` (Epic `AV-3`: Craft Village Map & Discovery — Sprint 1) |
-| **Priority** | P0 (**Must**) |
-| **Target Roles** | `Guest`, `Member`, `Artisan`, `Admin` |
-| **Owner** | LN — Lê Minh Nhật (`minhnhatle218@gmail.com`) |
-| **Dependencies** | `PRD-AV4-003` (`REQ_08` / `AV-15` Shared Post Card & `GET /api/v1/posts`), `AV-29`–`AV-30` |
+| **Ưu tiên** | P0 (**Must**) |
+| **Vai trò** | `Guest`, `Member`, `Artisan`, `Admin` |
+| **Phụ trách (Owner)** | LN — Lê Minh Nhật (`minhnhatle218@gmail.com`) |
+| **Phụ thuộc** | `PRD-AV4-003` (`REQ_08` / `AV-15` Post Card dùng chung & `GET /api/v1/posts`), `AV-29` – `AV-30` |
 
 ---
 
 ## 1. User Story
 
-> **As a** user visiting a Craft Village Detail page,  
-> **I want to** see community-shared posts, photos, and experience reviews tagged with this village while the platform tracks village popularity via view count,  
-> **So that** I can learn from real visitor experiences before planning my trip.
+> **Là một** người dùng xem trang chi tiết làng nghề,  
+> **Tôi muốn** xem các bài viết, hình ảnh và đánh giá thực tế từ cộng đồng được gắn tag làng nghề này trong khi hệ thống tự động ghi nhận lượt xem,  
+> **Để** tham khảo trải nghiệm thật trước khi quyết định ghé thăm.
 
 ---
 
-## 2. Business Rules
+## 2. Quy tắc Nghiệp vụ (Business Rules)
 
-| Rule ID | Category | Rule Description |
+| Mã | Nhóm | Mô tả quy tắc |
 | :--- | :--- | :--- |
-| **BR-01** | Tagged Posts Scope | Below the village info section, display ONLY `PUBLISHED` posts (`status = 'PUBLISHED'`) tagged with `village_id === currentVillage.id`, reusing the standard Post Card from `PRD-AV4-003` (`REQ_08`). |
-| **BR-02** | Navigation | Clicking any tagged post opens its full Post Detail page (`US-AV4-003-003`). |
-| **BR-03** | Automatic View Count | Upon successfully loading a `PUBLISHED` Craft Village Detail page, automatically increment `view_count` by `+1` atomically on the backend. |
-| **BR-04** | Non-Blocking Failure | A failure in `POST /api/v1/villages/:id/view` or in loading tagged posts MUST NOT block or break rendering the main Craft Village Detail information. |
-| **BR-05** | Unpublished Guard | Do NOT increment `view_count` for non-existent or `DRAFT` villages (`404 NOT_FOUND`). |
+| **BR-01** | Phạm vi bài viết gắn tag | Bên dưới phần thông tin làng nghề, chỉ hiển thị các bài viết `PUBLISHED` có `village_id === currentVillage.id`, tái sử dụng component Post Card từ `PRD-AV4-003` (`REQ_08`). |
+| **BR-02** | Điều hướng | Nhấn vào bài viết gắn tag sẽ mở trang Chi tiết Bài viết (`US-AV4-003-003`). |
+| **BR-03** | Tự động tăng `view_count` | Khi tải thành công trang chi tiết làng nghề `PUBLISHED`, tự động gọi API tăng `view_count` thêm `+1` theo cơ chế nguyên tử (atomic increment). |
+| **BR-04** | Cô lập lỗi | Nếu `POST /api/v1/villages/:id/view` hoặc API lấy bài viết gắn tag gặp lỗi, KHÔNG được chặn hoặc làm hỏng phần thông tin chi tiết làng nghề phía trên. |
+| **BR-05** | Không tăng cho `DRAFT` | Không tăng `view_count` với làng nghề không tồn tại hoặc đang ở trạng thái `DRAFT` (`404 NOT_FOUND`). |
 
 ---
 
-## 3. Acceptance Criteria (Given – When – Then)
+## 3. Tiêu chí Chấp nhận (Acceptance Criteria — Given – When – Then)
 
-### AC-1: Happy Path — Display Tagged Community Posts & Photos
-- **Given** `PUBLISHED` posts tagged with `currentVillage.id` exist
-- **When** the user scrolls below the village details section
-- **Then** the app calls `GET /api/v1/posts?village_id=:id` and renders those community posts and photos using the shared Post Card component (with clickable navigation to Post Detail).
+### AC-1: Happy Path — Hiển thị bài viết & ảnh cộng đồng gắn tag
+- **Given** có bài viết `PUBLISHED` gắn tag `currentVillage.id`
+- **When** người dùng cuộn xuống dưới phần thông tin làng nghề
+- **Then** ứng dụng gọi `GET /api/v1/posts?village_id=:id` và hiển thị các bài viết/ảnh đó bằng component Post Card dùng chung (bấm được để xem chi tiết).
 
-### AC-2: Empty State — No Tagged Posts Yet
-- **Given** no `PUBLISHED` posts are tagged with this craft village
-- **When** the tagged community section loads
-- **Then** display a friendly Empty State (e.g., `"Chưa có bài viết cộng đồng nào về làng nghề này."`).
+### AC-2: Empty State — Chưa có bài viết nào
+- **Given** chưa có bài viết `PUBLISHED` nào gắn tag làng nghề này
+- **When** khu vực cộng đồng tải xong
+- **Then** hiển thị thông báo thân thiện (ví dụ: `"Chưa có bài viết cộng đồng nào về làng nghề này."`).
 
-### AC-3: Automatic View Count Increment
-- **Given** a user opens a `PUBLISHED` Craft Village Detail page
-- **When** the detail data loads successfully
-- **Then** the client fires `POST /api/v1/villages/:id/view`, atomically incrementing `craft_villages.view_count` by `+1` in PostgreSQL.
+### AC-3: Tự động tăng lượt xem (`view_count`)
+- **Given** người dùng mở trang chi tiết một làng nghề `PUBLISHED`
+- **When** dữ liệu chi tiết tải thành công
+- **Then** client tự động gọi `POST /api/v1/villages/:id/view` để tăng `craft_villages.view_count` thêm `+1`.
 
-### AC-4: Graceful Failure Isolation
-- **Given** `POST /api/v1/villages/:id/view` fails (network / `5xx`)
-- **When** the user views the Craft Village Detail page
-- **Then** the village detail content remains fully visible and usable without showing a blocking error dialog.
-
----
-
-## 4. UI / UX States
-
-- **Loading (Posts section):** Skeleton Post Cards below the village info section.
-- **Loaded:** Grid/list of tagged community posts and photos (clicking opens `US-AV4-003-003`).
-- **Empty:** Friendly empty state message.
-- **Error (Posts section):** Inline Retry control scoped strictly to the Community Posts section (does not hide village info above).
+### AC-4: Lỗi tăng `view_count` không làm hỏng trang
+- **Given** request `POST /api/v1/villages/:id/view` bị lỗi mạng / `5xx`
+- **When** người dùng xem trang chi tiết
+- **Then** nội dung làng nghề vẫn hiển thị bình thường, không bật popup lỗi chặn thao tác.
 
 ---
 
-## 5. Technical Contract
+## 4. Trạng thái UI / UX
 
-- **Tagged Posts:** `GET /api/v1/posts?village_id=:villageId&page=1&limit=10` (`optionalAuth`)
-- **View Count Increment:** `POST /api/v1/villages/:id/view` (`optionalAuth`)
-  - **Success (`200 OK`):** `{ "success": true, "data": { "village_id": "vil_01", "view_count": 129 } }`
-  - **Error (`404 NOT_FOUND`):** Village does not exist or is not `PUBLISHED`.
+- **Loading:** Skeleton Post Cards ở khu vực cộng đồng bên dưới.
+- **Loaded:** Danh sách bài viết và ảnh cộng đồng gắn tag (bấm mở `US-AV4-003-003`).
+- **Empty:** Thông báo chưa có chia sẻ nào.
+- **Error:** Nút **Thử lại (`Retry`)** gói gọn trong khu vực bài viết cộng đồng.
+
+---
+
+## 5. Hợp đồng Kỹ thuật
+
+- **Bài viết gắn tag:** `GET /api/v1/posts?village_id=:villageId&page=1&limit=10` (`optionalAuth`)
+- **Tăng lượt xem:** `POST /api/v1/villages/:id/view` (`optionalAuth`)
+  - **Thành công (`200 OK`):** `{ "success": true, "data": { "village_id": "vil_01", "view_count": 129 } }`
+  - **Lỗi (`404 NOT_FOUND`):** Làng nghề không tồn tại hoặc chưa `PUBLISHED`.

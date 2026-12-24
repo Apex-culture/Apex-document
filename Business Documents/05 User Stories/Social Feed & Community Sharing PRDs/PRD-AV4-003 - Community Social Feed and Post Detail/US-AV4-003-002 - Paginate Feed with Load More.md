@@ -1,68 +1,68 @@
-# US-AV4-003-002 — Paginate Feed with Load More
+# US-AV4-003-002 — Phân trang bảng tin với nút Xem thêm (Load more)
 
-| Field | Value |
+| Trường thông tin | Giá trị |
 | :--- | :--- |
 | **User Story ID** | `US-AV4-003-002` |
-| **Parent PRD** | [PRD-AV4-003 - Community Social Feed and Post Detail](../../../04%20Epics%20-%20PRD/Social%20Feed%20%26%20Community%20Sharing%20PRDs/PRD-AV4-003%20-%20Community%20Social%20Feed%20and%20Post%20Detail.md) |
+| **PRD cha** | [PRD-AV4-003 - Community Social Feed and Post Detail](../../../04%20Epics%20-%20PRD/Social%20Feed%20%26%20Community%20Sharing%20PRDs/PRD-AV4-003%20-%20Community%20Social%20Feed%20and%20Post%20Detail.md) |
 | **REQ / Jira** | `REQ_08` / `AV-15` (Epic `AV-4`: Social Feed & Community Sharing — Sprint 1) |
-| **Priority** | P0 (**Must**) |
-| **Target Roles** | `Guest`, `Member`, `Artisan`, `Admin` |
-| **Owner** | LN — Lê Minh Nhật (`minhnhatle218@gmail.com`) |
-| **Dependencies** | `US-AV4-003-001`, `AV-29`–`AV-30` |
+| **Ưu tiên** | P0 (**Must**) |
+| **Vai trò** | `Guest`, `Member`, `Artisan`, `Admin` |
+| **Phụ trách (Owner)** | LN — Lê Minh Nhật (`minhnhatle218@gmail.com`) |
+| **Phụ thuộc** | `US-AV4-003-001`, `AV-29` – `AV-30` |
 
 ---
 
 ## 1. User Story
 
-> **As a** user scrolling the Homepage Social Feed,  
-> **I want to** load additional posts smoothly via pagination or a **"Load more"** button,  
-> **So that** I can explore older or less-recent community stories without slow initial page loads or duplicate cards.
+> **Là một** người dùng đang lướt bảng tin trên trang chủ,  
+> **Tôi muốn** tải thêm bài viết mượt mà qua phân trang hoặc nút **`Xem thêm` (`Load more`)**,  
+> **Để** xem tiếp các câu chuyện cộng đồng mà không làm chậm lần tải đầu và không bị trùng lặp bài viết.
 
 ---
 
-## 2. Business Rules
+## 2. Quy tắc Nghiệp vụ (Business Rules)
 
-| Rule ID | Category | Rule Description |
+| Mã | Nhóm | Mô tả quy tắc |
 | :--- | :--- | :--- |
-| **BR-01** | Batch Size | Default page size is `10` (validated server-side within `1..50`). |
-| **BR-02** | Preserve Sort | Loading page `N+1` MUST use the exact active `sort` mode (`latest` or `popular`). |
-| **BR-03** | Deduplication | Appended posts MUST be deduplicated by `post.id` on the client so concurrent publishes do not show duplicate cards. |
-| **BR-04** | End-of-Feed | When `meta.has_more === false`, hide the **"Load more"** button and optionally show `"Đã hiển thị tất cả bài viết"`. |
-| **BR-05** | Non-Destructive Error | If loading page `N+1` fails, keep already-loaded posts intact and show an inline error + **Retry** button at the bottom of the feed. |
-| **BR-06** | In-Flight Guard | Disable/lock the **"Load more"** button while a pagination request is in flight to prevent double-fetches. |
+| **BR-01** | Kích thước trang | Mặc định `10` bài/lần (server kiểm tra `limit` trong khoảng `1..50`). |
+| **BR-02** | Giữ nguyên Sort | Khi tải trang `N+1` bắt buộc giữ nguyên chế độ `sort` đang chọn (`latest` hoặc `popular`). |
+| **BR-03** | Khử trùng lặp | Các bài tải thêm phải được loại trùng theo `post.id` ở client để tránh hiện lặp bài nếu có bài mới vừa được xuất bản. |
+| **BR-04** | Hết dữ liệu | Khi `meta.has_more === false`, ẩn nút **`Xem thêm`** và hiển thị `"Đã hiển thị tất cả bài viết"`. |
+| **BR-05** | Lỗi không làm mất dữ liệu cũ | Nếu tải trang `N+1` bị lỗi, giữ nguyên các bài đã tải ở trên và chỉ hiện thông báo lỗi + nút **Thử lại** ở cuối danh sách. |
+| **BR-06** | Chống bấm đúp | Vô hiệu hóa nút **`Xem thêm`** trong lúc request đang chạy. |
 
 ---
 
-## 3. Acceptance Criteria (Given – When – Then)
+## 3. Tiêu chí Chấp nhận (Acceptance Criteria — Given – When – Then)
 
-### AC-1: Happy Path — Load Next Batch
-- **Given** the feed displays page `1` with `meta.has_more = true`
-- **When** the user clicks **"Load more"** (or triggers infinite scroll)
-- **Then** the button shows a loading state, fetches `GET /api/v1/posts?sort=<active>&page=2&limit=10`, appends unique new posts below existing cards, and preserves scroll position.
+### AC-1: Happy Path — Tải batch tiếp theo
+- **Given** bảng tin đang hiện trang `1` với `meta.has_more = true`
+- **When** người dùng bấm **`Xem thêm`** (hoặc cuộn tới cuối danh sách)
+- **Then** nút hiện trạng thái loading, gọi `GET /api/v1/posts?sort=<active>&page=2&limit=10`, nối thêm các bài mới không trùng lặp và giữ nguyên vị trí cuộn.
 
-### AC-2: End of Feed Reached
-- **Given** the fetched response returns `meta.has_more = false`
-- **When** the new posts are rendered
-- **Then** the **"Load more"** button is hidden/replaced with an end-of-feed message.
+### AC-2: Đã hết bài viết
+- **Given** response trả về `meta.has_more = false`
+- **When** render xong danh sách mới
+- **Then** ẩn nút **`Xem thêm`** và hiện thông báo đã xem hết bài viết.
 
-### AC-3: Pagination Error Recovery
-- **Given** page `1` is already displayed and the user clicks **"Load more"**
-- **When** the page `2` request fails (network / `5xx`)
-- **Then** page `1` posts remain visible and unchanged, and an inline retry control allows re-requesting page `2`.
-
----
-
-## 4. UI / UX States
-
-- **Loading (page 2+):** Inline spinner inside the **"Load more"** button (existing posts stay visible).
-- **Loaded:** Seamless append of new Post Cards.
-- **Empty (page 2 returns 0 items):** Hide button gracefully and show end-of-feed note.
-- **Error:** Inline retry banner/button below the last rendered card.
+### AC-3: Khôi phục lỗi khi phân trang
+- **Given** trang `1` đã hiển thị và người dùng bấm **`Xem thêm`**
+- **When** request trang `2` lỗi mạng / `5xx`
+- **Then** các bài ở trang `1` giữ nguyên, hiện nút **Thử lại** ngay phía dưới để tải lại trang `2`.
 
 ---
 
-## 5. Technical Contract
+## 4. Trạng thái UI / UX
+
+- **Loading (trang 2+):** Spinner nhỏ ngay trong nút **`Xem thêm`** (các bài cũ vẫn hiển thị).
+- **Loaded:** Nối tiếp thẻ bài mượt mà.
+- **Empty (trang 2 trả 0 bài):** Ẩn nút gọn gàng và báo đã hiển thị hết.
+- **Error:** Banner lỗi + nút `Retry` ngay dưới thẻ bài cuối cùng.
+
+---
+
+## 5. Hợp đồng Kỹ thuật
 
 - **Endpoint:** `GET /api/v1/posts?sort=latest|popular&page=<N>&limit=10` (`optionalAuth`)
 - **Pagination Meta:** `{ "page": 2, "limit": 10, "total": 42, "has_more": true }`
-- **Validation Error (`400 VALIDATION_ERROR`):** Invalid `page` (`< 1`) or `limit` (`< 1` or `> 50`).
+- **Lỗi validation (`400 VALIDATION_ERROR`):** Khi `page < 1` hoặc `limit` ngoài `1..50`.

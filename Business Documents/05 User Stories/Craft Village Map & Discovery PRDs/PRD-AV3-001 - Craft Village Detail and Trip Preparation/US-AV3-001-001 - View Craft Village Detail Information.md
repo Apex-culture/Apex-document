@@ -1,72 +1,72 @@
-# US-AV3-001-001 — View Craft Village Detail Information
+# US-AV3-001-001 — Xem đầy đủ thông tin chi tiết làng nghề
 
-| Field | Value |
+| Trường thông tin | Giá trị |
 | :--- | :--- |
 | **User Story ID** | `US-AV3-001-001` |
-| **Parent PRD** | [PRD-AV3-001 - Craft Village Detail and Trip Preparation](../../../04%20Epics%20-%20PRD/Craft%20Village%20Map%20%26%20Discovery%20PRDs/PRD-AV3-001%20-%20Craft%20Village%20Detail%20and%20Trip%20Preparation.md) |
+| **PRD cha** | [PRD-AV3-001 - Craft Village Detail and Trip Preparation](../../../04%20Epics%20-%20PRD/Craft%20Village%20Map%20%26%20Discovery%20PRDs/PRD-AV3-001%20-%20Craft%20Village%20Detail%20and%20Trip%20Preparation.md) |
 | **REQ / Jira** | `REQ_07` / `AV-14` (Epic `AV-3`: Craft Village Map & Discovery — Sprint 1) |
-| **Priority** | P0 (**Must**) |
-| **Target Roles** | `Guest`, `Member`, `Artisan`, `Admin` |
-| **Owner** | LN — Lê Minh Nhật (`minhnhatle218@gmail.com`) |
-| **Dependencies** | `REQ_04`–`REQ_06` (Map/Discovery), `REQ_17` (CMS `craft_villages`), `AV-29`–`AV-30` |
+| **Ưu tiên** | P0 (**Must**) |
+| **Vai trò** | `Guest`, `Member`, `Artisan`, `Admin` |
+| **Phụ trách (Owner)** | LN — Lê Minh Nhật (`minhnhatle218@gmail.com`) |
+| **Phụ thuộc** | `REQ_04` – `REQ_06` (Bản đồ/Khám phá), `REQ_17` (CMS `craft_villages`), `AV-29` – `AV-30` |
 
 ---
 
 ## 1. User Story
 
-> **As a** user preparing to visit a craft village,  
-> **I want to** view complete, well-structured details (cover image, name, verified badge, history, address, region, opening hours, suggested duration, estimated cost, and hands-on activities),  
-> **So that** I have all the essential cultural and practical information needed to plan my trip.
+> **Là một** người dùng (`Guest`, `Member`, `Artisan`) đang chuẩn bị đi trải nghiệm làng nghề,  
+> **Tôi muốn** xem đầy đủ thông tin về một làng nghề (ảnh bìa, tên, huy hiệu `Đã xác thực`, lịch sử, địa chỉ, vùng miền, giờ mở cửa, thời lượng gợi ý, chi phí dự kiến và hoạt động trải nghiệm),  
+> **Để** chuẩn bị chu đáo cho chuyến tham quan thực tế.
 
 ---
 
-## 2. Business Rules
+## 2. Quy tắc Nghiệp vụ (Business Rules)
 
-| Rule ID | Category | Rule Description |
+| Mã | Nhóm | Mô tả quy tắc |
 | :--- | :--- | :--- |
-| **BR-01** | Required Fields | Display: `Cover Image`, `Village Name`, `"Verified"` badge (if `is_verified === true`), `History`, `Address`, `Region`, `Opening Hours`, `Suggested Duration`, `Estimated Cost`, and `Hands-on Activities`. |
-| **BR-02** | Verified Badge | The **`"Verified"`** (*Đã xác thực*) badge MUST only render when `is_verified === true`. |
-| **BR-03** | Estimated Cost Framing | `Estimated Cost` is strictly informational trip-planning metadata (no cart, booking, checkout, or payment controls). |
-| **BR-04** | Graceful Missing Data | Optional fields (`opening_hours`, `suggested_duration`, `estimated_cost`, `hands_on_activities`) that are null/empty render `"Đang cập nhật"` or hide cleanly—never `null`, `undefined`, or crash. |
-| **BR-05** | Visibility Guard | Only `PUBLISHED` craft villages are publicly accessible; `DRAFT` or non-existent slugs/IDs return `404 NOT_FOUND`. |
-| **BR-06** | Open Access | No login required to view Craft Village Detail. |
+| **BR-01** | Trường bắt buộc hiển thị | Ảnh bìa (`Cover Image`), Tên làng nghề, Huy hiệu **`Đã xác thực`** (khi `is_verified === true`), Lịch sử, Địa chỉ, Vùng miền, Giờ mở cửa, Thời lượng gợi ý, Chi phí dự kiến và Danh sách hoạt động trải nghiệm. |
+| **BR-02** | Huy hiệu Xác thực | Chỉ hiển thị huy hiệu **`Đã xác thực`** khi `is_verified === true`. |
+| **BR-03** | Phi thương mại | `estimated_cost` chỉ là chi phí tham khảo cho chuyến đi — tuyệt đối không có giỏ hàng, thanh toán, đặt vé online hay nút "Mua ngay". |
+| **BR-04** | Dữ liệu tùy chọn thiếu | Nếu `opening_hours`, `suggested_duration`, `estimated_cost`, `hands_on_activities` chưa có dữ liệu thì hiển thị `"Đang cập nhật"` hoặc ẩn gọn — không hiển thị `null`/`undefined` hay crash. |
+| **BR-05** | Kiểm soát hiển thị | Chỉ cho phép xem làng nghề ở trạng thái `PUBLISHED`. Làng nghề `DRAFT` hoặc không tồn tại trả về `404 NOT_FOUND`. |
+| **BR-06** | Khám phá mở | Không yêu cầu đăng nhập để xem trang chi tiết làng nghề. |
 
 ---
 
-## 3. Acceptance Criteria (Given – When – Then)
+## 3. Tiêu chí Chấp nhận (Acceptance Criteria — Given – When – Then)
 
-### AC-1: Happy Path — Display Complete Village Details
-- **Given** a `PUBLISHED` craft village exists with full metadata
-- **When** a user navigates to the Craft Village Detail page
-- **Then** the app calls `GET /api/v1/villages/:slug` and renders Cover Image, Village Name, `"Verified"` badge (if applicable), History, Address, Region, Opening Hours, Suggested Duration, Estimated Cost, and the list of Hands-on Activities.
+### AC-1: Happy Path — Hiển thị đầy đủ thông tin làng nghề
+- **Given** tồn tại một làng nghề ở trạng thái `PUBLISHED` với đầy đủ metadata
+- **When** người dùng mở trang chi tiết làng nghề
+- **Then** ứng dụng gọi `GET /api/v1/villages/:slug` và hiển thị đầy đủ ảnh bìa, tên, huy hiệu **`Đã xác thực`** (nếu có), lịch sử, địa chỉ, vùng miền, giờ mở cửa, thời lượng gợi ý, chi phí dự kiến và danh sách hoạt động trải nghiệm.
 
-### AC-2: Missing Optional Trip Metadata
-- **Given** a `PUBLISHED` craft village has null/empty `opening_hours` or `estimated_cost`
-- **When** the detail page renders
-- **Then** missing fields show `"Đang cập nhật"` cleanly without layout breakage.
+### AC-2: Thiếu dữ liệu chuyến đi tùy chọn
+- **Given** một làng nghề `PUBLISHED` chưa cập nhật `opening_hours` hoặc `estimated_cost`
+- **When** trang chi tiết được render
+- **Then** các trường thiếu hiển thị `"Đang cập nhật"` gọn gàng, không vỡ bố cục.
 
-### AC-3: Not Found / Unpublished Village (`404`)
-- **Given** a user visits an invalid slug or a `DRAFT` village
-- **When** `GET /api/v1/villages/:slug` returns `404 NOT_FOUND`
-- **Then** display a `"Không tìm thấy làng nghề"` state with a back-to-map/discovery button.
+### AC-3: Không tìm thấy hoặc làng nghề đang `DRAFT` (`404`)
+- **Given** người dùng truy cập slug không tồn tại hoặc làng nghề `DRAFT`
+- **When** `GET /api/v1/villages/:slug` trả về `404 NOT_FOUND`
+- **Then** hiển thị màn hình `"Không tìm thấy làng nghề"` kèm nút quay lại bản đồ/khám phá.
 
-### AC-4: Network / Server Error
-- **Given** the API fails with a network error or `5xx`
-- **When** loading the page
-- **Then** display an Error State with a **Retry** button.
-
----
-
-## 4. UI / UX States (4-State Completeness — `DESIGN.md`)
-
-- **Loading:** Skeleton for hero cover image, header, quick-info grid, and activities list.
-- **Loaded:** Cover banner + Verified badge (`#D6B85A` / `#17634B`) + structured info cards + history + hands-on activities.
-- **Empty (Activities list):** `"Đang cập nhật hoạt động trải nghiệm"`.
-- **Error:** `404` or Retry state.
+### AC-4: Lỗi mạng / Server Error
+- **Given** API bị lỗi mạng hoặc `5xx`
+- **When** đang tải trang chi tiết
+- **Then** hiển thị trạng thái Error kèm nút **Thử lại (`Retry`)**.
 
 ---
 
-## 5. Technical Contract
+## 4. Trạng thái UI / UX (`DESIGN.md`)
+
+- **Loading:** Skeleton cho ảnh bìa, tiêu đề, lưới thông tin nhanh và danh sách hoạt động.
+- **Loaded:** Bố cục rõ ràng: Ảnh bìa + huy hiệu **`Đã xác thực`** (`#D6B85A` / `#17634B`) → thông tin chuyến đi → lịch sử → hoạt động trải nghiệm.
+- **Empty (Danh sách hoạt động):** Hiển thị `"Đang cập nhật hoạt động trải nghiệm"`.
+- **Error:** Trạng thái `404` hoặc nút `Retry`.
+
+---
+
+## 5. Hợp đồng Kỹ thuật
 
 - **Endpoint:** `GET /api/v1/villages/:slug` (`optionalAuth`)
-- **New/Required Fields on `craft_villages`:** `is_verified`, `address`, `opening_hours`, `suggested_duration`, `estimated_cost`, `hands_on_activities`, `view_count`.
+- **Các trường cần có trên `craft_villages`:** `is_verified`, `address`, `opening_hours`, `suggested_duration`, `estimated_cost`, `hands_on_activities`, `view_count`.
