@@ -1,155 +1,146 @@
-# **Request for Proposal (RFP)**
+# REQUEST FOR PROPOSAL (RFP)
+## Vietnamese Craft Villages – Discovery, Experience & AI Trip Planning Platform
 
-Vietnamese Craft Villages – Connecting the Past, Spreading Traditional Values
+### Document Information
 
-| Document Parameter | Specification Details |
-| :---- | :---- |
-| **Version** | v1.0 – December 9, 2026 |
-| **Project sponsor** | Apex |
-| **Product name** | Làng nghề Việt Nam (Vietnamese Craft Villages – Working Name) |
-| **Project type** | Internal development (New digital cultural platform / MVP) |
-| **Document status** | Draft (Pending primary user interview validation) |
+| Document Attribute | Details |
+| :--- | :--- |
+| **Version** | v2.1 – December 24, 2026 (Synced with 2-Sprint Plan, Jira `AV`, 20-REQ Backlog, User Story Map & Updated Personas) |
+| **Project Sponsor** | Apex (Group 3 – 6 Members) |
+| **Product Name** | Vietnamese Craft Villages (Jira Project Key: `AV`) |
+| **Project Type** | Internal Development – Traditional Craft Village Discovery & Experience Planning Platform (2-Sprint MVP) |
+| **Document Status** | In Progress – Sprint 1 (Dec 22, 2026 – Dec 29, 2026) |
 
-# **1\. Introduction**
+---
 
-## **1.1 Purpose**
+## 1. Introduction
 
-| Section Element | Description |
-| :---- | :---- |
-| **Request** | Apex is seeking proposals to design, architect, and build an initial Minimum Viable Product (MVP) for **Làng nghề Việt Nam**, a digital cultural archive and interactive discovery application dedicated to Vietnam's traditional craft villages. |
-| **Business objective** | Preserve the unwritten history, techniques, and personal stories of Vietnamese craft artisans before generational loss erases them, while making traditional craft heritage accessible, visual, and engaging for young Vietnamese audiences (ages 18–30). Rather than functioning as an e-commerce marketplace, the platform positions artisans as **custodians and storytellers of intangible cultural heritage**, anchored in three core values: **Preserve (Lưu giữ)**, **Spread (Lan tỏa)**, and **Connect (Kết nối)**. |
-| **Users and scope** | **Primary Group 1 – Young People (Ages 18–30):** University students, young professionals, culture enthusiasts, and learners seeking credible, visual, and interactive ways to explore traditional craft heritage.**Primary Group 2 – Artisans & Craft-Making Households:** Senior and master craftspeople who hold centuries-old knowledge and techniques and need a low-friction, respectful channel to document and pass down their heritage to younger generations.**Secondary Stakeholders:** Educators (teachers/lecturers integrating local heritage into curricula) and the Apex Editorial & Curation Team (responsible for field documentation, verification, and assisted artisan onboarding).**Initial Scope:** Pilot covering 5–10 representative traditional craft villages (starting with Da Nang / Central Vietnam and iconic Northern/Southern craft hubs) across web/mobile-responsive MVP capabilities. |
+### 1.1 Purpose
 
-# **2\. Business Background**
+| Item | Details |
+| :--- | :--- |
+| **Request** | Apex is designing, architecting, and developing a Minimum Viable Product (MVP) for **Vietnamese Craft Villages**—a discovery and trip-planning platform for traditional Vietnamese craft villages (similar to TripAdvisor or Riviu, specialized for craft villages), integrating a North–Central–South Interactive Map, an AI Trip Planner Chatbot, and a Verified Community Sharing layer. |
+| **Business Objective** | Solve the problem of fragmented, impractical craft village information for experiential travelers, while providing artisans and workshop representatives with an official, trustworthy channel to share their craft stories with young people (aged 18–30). The product is **neither a pure social network** (no friending/messaging focus) **nor an e-commerce marketplace**; it focuses on guiding users from map discovery to real-life experiential visits. |
+| **Users and Scope** | • **Group 1 – Young Explorers & Travelers (`Member`):** Search and filter craft villages by region (North – Central – South), view practical details (address, opening hours, activities, costs), generate itineraries with AI, and engage with the community.<br>• **Group 2 – Artisans & Workshop Representatives (`Artisan`):** Register for verification (uploading business household registration certificates / workshop proof) to earn a Verified Badge and share authentic craft stories.<br>• **Group 3 – Content Contributors (`Member – Active Contributor`):** Visit villages in person, publish experience reviews with photos/videos and proof sources, helping older, less tech-savvy artisans spread their heritage.<br>• **Administrators (`Admin`):** Manage core craft village data via CMS, approve Artisan accounts, assign "Verified" badges, and handle violation reports (post-moderation).<br>• **MVP Scope:** 20 core requirements (`REQ_01` – `REQ_20`) across 5 Epics, delivered in **2 Sprints (2 weeks of coding)**, piloted with 5–10 representative craft villages (seeded in Sprint 1). |
 
-| Dimension | Context and Analysis |
-| :---- | :---- |
-| **Current process** | Today, information about Vietnam's traditional craft villages is fragmented across scattered news articles, isolated provincial tourism portals, academic papers, and short-lived social media posts. Meanwhile, craft techniques and oral histories are passed down almost exclusively through informal, in-person family apprenticeship without standardized multimedia archiving. Artisans—largely middle-aged or elderly and operating small household workshops—rely on word-of-mouth or third-party tour guides to share their craft stories, with minimal digital tooling or editorial support. |
-| **Business impact** | Vietnam possesses over 5,400 traditional craft villages nationwide ([Nhân Dân / Vietnam Association of Craft Villages, Dec 2025](https://nhandan.vn/co-hoi-vang-tu-5400-lang-nghe-viet-voi-thi-truong-toan-cau-hang-nghin-ty-usd-post929468.html)), including 263 recognized traditional crafts and 1,975 officially recognized craft villages employing more than 2.1 million rural workers ([VnEconomy / Ministry of Agriculture and Environment, Sept 2025](https://vneconomy.vn/lang-nghe-viet-tu-hoi-sinh-den-khat-vong-xanh-so-va-vuon-xa-hon.htm)). Despite this scale, cultural transmission is breaking down: young people rarely engage deeply with craft villages because available materials are dry, scattered, and hard to verify, while artisans struggle to bridge the generational and technological divide. Consequently, irreplaceable techniques and community histories risk permanent disappearance as senior artisans age out without successors. |
-| **Reason for acting now** | Three converging drivers make immediate action urgent:1. **Acute Succession Crisis:** Recent 2026 field reports document severe youth shortages across historic villages—at Đào Thục water puppetry guild and Hạ Thái lacquer village, active artisans are predominantly aged 35 to nearly 70 ([Quân đội Nhân dân, Aug 2026](https://www.qdnd.vn/van-hoa/doi-song/giu-nghe-truyen-thong-tu-bai-toan-nhan-luc-ke-can-1051500)), while at Quất Động's 400-year hand-embroidery village, only 1–2 households still maintain embroidery frames ([Nhân Dân, July 2026](https://nhandan.vn/lang-nghe-truyen-thong-va-bai-toan-nhan-luc-tre-con-bo-ngo-post974930.html)).2. **Proven Latent Youth Demand When Digitized:** Research in Hue shows that 63% of craft village survey respondents were aged 18–30, with 73.1% valuing rich cultural and historical heritage and 40.2% eager to watch artisans at work ([HUIT Journal of Science](https://huitjournal.vn/index.php/huit-j-sci/vi/article/download/619/569/2531)). Similarly, the late-2025 "Di sản gốm Xứ Quảng" digital exhibition in Da Nang—combining 3D models, AR/VR, digital maps, and artisan talks for Thanh Hà pottery village—attracted nearly 2,000 young attendees ([Tiền Phong, Dec 2025](https://tienphong.vn/nguoi-tre-so-hoa-nghe-truyen-thong-de-phat-trien-kinh-te-post1806600.tpo)).3. **National Policy & Ethical Digitization Imperative:** Vietnam's Craft Village Preservation Program (Decision 801/QD-TTg) has prioritized digital transformation after restoring 63 traditional crafts and 81 endangered villages ([VnEconomy, Sept 2025](https://vneconomy.vn/lang-nghe-viet-tu-hoi-sinh-den-khat-vong-xanh-so-va-vuon-xa-hon.htm)), while cultural experts emphasize building platforms that protect artisans' rights and attribution rather than exploiting folk knowledge ([VietnamPlus, Nov 2026](https://www.vietnamplus.vn/di-san-len-khong-gian-so-bao-ve-quyen-cua-cong-dong-va-nghe-nhan-the-nao-post1150453.vnp)). |
+---
 
-# **3\. Business Challenges**
+## 2. Business Background
 
-*Note: The five challenges below represent Apex's initial research hypotheses synthesized from secondary literature and team discovery. Primary qualitative interviews with students, teachers, and artisans will be conducted in Phase 0 / Gate 1 to validate prevalence and refine priority weights.*
+| Context Aspect | Current State & Real-World Evidence |
+| :--- | :--- |
+| **Current Process** | Information about traditional Vietnamese craft villages is scattered across local news articles, outdated blogs, and unverified short clips. When young people want to plan a weekend visit, they must piece together details from Google Maps, TikTok, and travel groups just to guess opening hours, costs, or hands-on activities. Meanwhile, older artisans face technology barriers and struggle to promote their authentic craft online. |
+| **Business Impact** | Vietnam has over 5,400 traditional craft villages nationwide (Nhan Dan / Vietnam Craft Villages Association, 12/2025), including 1,975 recognized craft villages employing over 2.1 million workers (VnEconomy, 09/2025). However, due to the lack of practical info and convenient planning tools, young travelers often give up or choose mainstream tourist spots, widening the generational gap with traditional heritage. |
+| **Reason for Acting Now** | 1. **Aging Artisans & Succession Crisis:** Renowned villages like Ha Thai lacquerware and Dao Thuc water puppetry face severe shortages of young workers (People's Army Newspaper, 08/2026); Quat Dong hand embroidery village has only 1–2 households left keeping the craft alive (Nhan Dan, 07/2026).<br>2. **Gen Z Local Experiential Travel Trend:** 63% of craft village survey respondents in Hue are aged 18–30 (HUIT Journal of Science), and 76% of Vietnamese Gen Z travelers actively seek lesser-known local destinations (Industry and Trade Magazine, 11/2026). The Thanh Ha Pottery digital exhibition in Da Nang (12/2025) attracted nearly 2,000 young attendees.<br>3. **Need for Verified Info & Practical AI:** There is a strong need for a platform that honors artisans, prevents fake reviews/cultural misinformation (VietnamPlus, 11/2026), and leverages AI with structured data to turn village info into actionable trip itineraries. |
 
-## **Challenge 1: Scattered and Unverified Craft Information**
+---
 
-| Dimension | Details |
-| :---- | :---- |
-| **Challenge 1** | Scattered, unverified, and hard-to-find information about traditional craft villages |
-| **Current process** | Young learners and researchers search across generic search engines, fragmented municipal websites, personal blogs, and unverified social media clips when looking up craft village histories or cultural stories. |
-| **Specific problem** | Credible historical records, authentic imagery, process videos, and artisan biographies are siloed or missing online, forcing users to piece together inconsistent narratives. |
-| **Impact and evidence** | Affects Group 1 (Youth 18–30) and educators. Although Vietnam has over 5,400 craft villages ([Nhân Dân, Dec 2025](https://nhandan.vn/co-hoi-vang-tu-5400-lang-nghe-viet-voi-thi-truong-toan-cau-hang-nghin-ty-usd-post929468.html)), lack of a centralized, trustworthy cultural reference deters deeper research and classroom integration. |
-| **Desired future state** | A centralized, curated Digital Heritage Library offering verified village histories, craft lineages, high-resolution media, and structured search/filtering by region, craft type, and historical era. |
-| **Priority** | High (MVP Core) — Directly enables KPI 1 (Verified Archive Coverage) and KPI 5 (Information Discovery Time). |
+## 3. Business Challenges
 
-## **Challenge 2: Lack of Visual Storytelling and Interactive Learning Experiences**
+These challenges are streamlined to align directly with the 3 MVP pillars (Single-Source-of-Truth Map, AI Trip Planner, Post-Moderated Verified Community) while excluding out-of-scope academic/quiz features.
 
-| Dimension | Details |
-| :---- | :---- |
-| **Challenge 2** | Lack of visual storytelling and interactive learning experiences for youth |
-| **Current process** | Existing cultural content is predominantly text-heavy, static, and academic in tone, with few interactive, gamified, or mobile-friendly formats tailored to Gen Z and Millennials. |
-| **Specific problem** | Young audiences lose interest quickly when heritage is presented as passive reading rather than experiential storytelling, visual maps, quizzes, or cultural discovery missions. |
-| **Impact and evidence** | Affects Group 1 (Youth 18–30). While 63% of Hue craft village survey respondents were aged 18–30 and 73.1% valued cultural heritage ([HUIT Journal of Science](https://huitjournal.vn/index.php/huit-j-sci/vi/article/download/619/569/2531)), engagement spikes sharply only when paired with interactive digital formats—such as the Da Nang Thanh Hà digital exhibition drawing nearly 2,000 youth ([Tiền Phong, Dec 2025](https://tienphong.vn/nguoi-tre-so-hoa-nghe-truyen-thong-de-phat-trien-kinh-te-post1806600.tpo)). |
-| **Desired future state** | An engaging, mobile-first discovery experience featuring an interactive craft village map, visual storytelling videos, bite-sized cultural learning packs, quizzes, and gamified exploration quests. |
-| **Priority** | High (MVP Core) — Directly drives KPI 2 (Youth Learning & Quiz Completion) and KPI 3 (Engagement Depth). |
+### Challenge 1: Fragmented Information & Lack of Practical Details for Visits
+| Analysis Criteria | Details |
+| :--- | :--- |
+| **Current Process** | Young travelers search across scattered websites, old articles, or TikTok clips without knowing exact workshop addresses, opening hours, costs, or hands-on activities. |
+| **Specific Problem** | Lack of a centralized, standardized craft village experience database mapped geographically across North – Central – South Vietnam. |
+| **Impact & Evidence** | Directly affects Group 1 (Young Explorers) and Group 3 (Contributors), causing drop-off during weekend trip planning. |
+| **Desired State** | A nationwide interactive map powered directly by the system's database (`craft_villages` table), paired with Search, Filters (Region & Craft Type), and Craft Village Detail pages (`REQ_04` – `REQ_07`). |
+| **Priority** | **High (MVP Core – Sprint 1)** |
 
-## **Challenge 3: Undocumented Craft Techniques and Tacit Knowledge Loss**
+### Challenge 2: Time-Consuming Manual Trip Planning
+| Analysis Criteria | Details |
+| :--- | :--- |
+| **Current Process** | Users manually open Google Maps to estimate travel times, read multiple reviews, and take scattered notes to build a day trip. |
+| **Specific Problem** | No smart tool exists to automatically convert craft village data into a realistic, time-blocked itinerary based on budget and duration. |
+| **Impact & Evidence** | Reduces the conversion rate of young people going from "just browsing" to "actually visiting" craft villages. |
+| **Desired State** | An AI Trip Planner Chatbot that queries the `craft_villages` table directly (opening hours, activities, costs) and uses an AI API / Mock API to generate Morning/Noon/Afternoon itineraries, supporting follow-up edits and saving (`REQ_14`, `REQ_15`). |
+| **Priority** | **High (MVP Highlight – Sprint 2)** |
 
-| Dimension | Details |
-| :---- | :---- |
-| **Challenge 3** | Undocumented craft techniques and risk of losing tacit artisan knowledge |
-| **Current process** | Master artisans transmit intricate craft steps, material preparation secrets, and community folklore orally and manually within families, rarely recording structured step-by-step documentation. |
-| **Specific problem** | Without systematic video/audio archiving of production processes and artisan interviews, centuries of tacit knowledge disappear permanently when elderly artisans retire or pass away. |
-| **Impact and evidence** | Affects Group 2 (Artisans & craft households) and national cultural preservation. In historic villages such as Hạ Thái lacquerware (workers mainly aged 35–70+) and Đào Thục water puppetry ([Quân đội Nhân dân, Aug 2026](https://www.qdnd.vn/van-hoa/doi-song/giu-nghe-truyen-thong-tu-bai-toan-nhan-luc-ke-can-1051500)), and Quất Động embroidery (down to 1–2 active households per [Nhân Dân, July 2026](https://nhandan.vn/lang-nghe-truyen-thong-va-bai-toan-nhan-luc-tre-con-bo-ngo-post974930.html)), tacit techniques face imminent loss. |
-| **Desired future state** | A structured multimedia Artisan Knowledge Archive capturing step-by-step craft process videos, annotated oral history interviews, and verified artisan profiles with permanent attribution. |
-| **Priority** | High (MVP Core) — Directly drives KPI 1 (Verified Archive Coverage) and KPI 4 (Artisan Participation). |
+### Challenge 3: Tech Barriers for Older Artisans & Lack of Verified Channels
+| Analysis Criteria | Details |
+| :--- | :--- |
+| **Current Process** | Nearly 70% of craft village household owners lack formal technical/management training (Lang Nghe Viet, 01/2026); older artisans cannot manage complex social accounts and risk impersonation or cultural misrepresentation. |
+| **Specific Problem** | Lack of a clear verification workflow for artisans/workshop representatives and a community-supported storytelling mechanism. |
+| **Impact & Evidence** | Directly impacts Group 2 (Artisans & Representatives) and undermines traveler trust in cultural accuracy. |
+| **Desired State** | Allow artisans or workshop representatives to register with business household registration certificates to receive a **"Verified Artisan"** badge (`REQ_01`, `REQ_16`), alongside Admin-assigned **"Verified"** badges for accurate community posts (`REQ_18`). |
+| **Priority** | **High (MVP Core – Sprint 1 & 2)** |
 
-## **Challenge 4: Generational and Technological Barriers**
+### Challenge 4: Buried Reviews & Moderation Bottlenecks
+| Analysis Criteria | Details |
+| :--- | :--- |
+| **Current Process** | Quality reviews get buried quickly on mainstream social media; conversely, strict pre-moderation for every post edit creates severe bottlenecks for Admins. |
+| **Specific Problem** | Need a location-anchored community layer that maintains cultural reliability while scaling smoothly as user activity grows. |
+| **Impact & Evidence** | Affects user experience for Members/Artisans and operational workload for Admins. |
+| **Desired State** | A village-linked community layer (Social Feed, Proof-based Posting, Post-Moderation Editing, Comments, Like/Bookmark/Share — `REQ_08` – `REQ_12`) combined with Violation Reporting & Admin Resolution (`REQ_13`, `REQ_19`). |
+| **Priority** | **Medium – High (MVP – Sprint 1 & 2)** |
 
-| Dimension | Details |
-| :---- | :---- |
-| **Challenge 4** | Generational, linguistic, and technological barriers between artisans and young audiences |
-| **Current process** | Artisans communicate using specialized traditional terminology and regional dialects in offline settings, while young audiences consume short-form, visually driven digital media on smartphones. |
-| **Specific problem** | Senior artisans lack the digital literacy, production tools, and modern storytelling vocabulary needed to publish content independently or connect meaningfully with young learners online. |
-| **Impact and evidence** | Affects Group 2 (Artisans) and Group 1 (Youth). Nearly 70% of craft household heads lack formal technical or management training ([Làng Nghề Việt, Jan 2026](https://langngheviet.com.vn/thuc-trang-lang-nghe-va-nhung-kho-khan-trong-viec-xuc-tien-thuong-mai-cac-san-pham-thu-cong-my-nghe-35240.html)), creating a wide digital divide that leaves artisans' authentic voices unheard on modern platforms. |
-| **Desired future state** | A low-friction, assisted onboarding and content co-creation workflow (supported by field editors, voice-to-text/subtitling tools, and plain-language craft glossaries) that translates artisans' authentic stories into youth-friendly digital formats without distorting cultural meaning. |
-| **Priority** | High (MVP Core) — Essential for sustainable content supply and KPI 4 (Artisan Satisfaction & Retention). |
+---
 
-## **Challenge 5: Commercial Framing Undervaluing Cultural Heritage**
+## 4. Product Vision
 
-| Dimension | Details |
-| :---- | :---- |
-| **Challenge 5** | Commercial-only framing that undervalues artisans as cultural heritage custodians |
-| **Current process** | Existing digital initiatives targeting craft villages predominantly treat artisans as e-commerce vendors focused on selling souvenirs or handmade goods. |
-| **Specific problem** | Purely transactional framing obscures the deep cultural philosophy, craftsmanship, and historical identity behind each craft, reducing artisans to commodity suppliers and raising concerns over unfair cultural exploitation ([VietnamPlus, Nov 2026](https://www.vietnamplus.vn/di-san-len-khong-gian-so-bao-ve-quyen-cua-cong-dong-va-nghe-nhan-the-nao-post1150453.vnp)). |
-| **Impact and evidence** | Affects both artisans (90% of surveyed Hue artisans rated cultural/historical value as Significant or Very Significant per [HUIT Journal of Science](https://huitjournal.vn/index.php/huit-j-sci/vi/article/download/619/569/2531)) and young users seeking authentic cultural connection rather than another shopping app. |
-| **Desired future state** | A heritage-first platform identity and UX architecture that honors artisans as named custodians, educators, and storytellers—ensuring explicit consent, clear cultural attribution, and non-commercial learning pathways. |
-| **Priority** | Medium-High (Strategic Differentiator) — Shapes product positioning, UX design, and IP governance across all phases. |
+| Vision Component | Strategic Direction & Implementation |
+| :--- | :--- |
+| **Vision Statement** | **Vietnamese Craft Villages** is a discovery and experience-planning platform for traditional Vietnamese craft villages tailored to young explorers, seamlessly connecting a North–Central–South Interactive Map with an AI Trip Planner Chatbot and an Artisan-Verified Community so every real-life visit is effortless, authentic, and culturally enriching. |
+| **Target Users** | • **`Member` (Young Explorers & Contributors):** Discover villages on the map, generate AI itineraries, publish real-life reviews with proof, comment, like/bookmark/share, and report violations.<br>• **`Artisan` (Verified Artisans / Workshop Representatives):** Register with business registration proof, display a Verified Badge, share authentic craft stories, and keep workshop info up to date.<br>• **`Admin` (Administrators):** Manage core village data via CMS, approve Artisan accounts, assign "Verified" badges, resolve violation reports, and monitor the Dashboard. |
+| **Desired Experience** | • **Young Explorer Journey:** Open app $\rightarrow$ Search or filter the North–Central–South Craft Village Map $\rightarrow$ View Village Detail Page (opening hours, activities, costs, community reviews) $\rightarrow$ Click *"Plan Trip with AI"* for a time-blocked itinerary $\rightarrow$ Refine in chat, save the plan, and return to share a review after visiting.<br>• **Artisan / Representative Journey:** Register with a business household registration certificate $\rightarrow$ Get approved by Admin for the *"Verified Artisan"* badge $\rightarrow$ Share workshop stories, answer traveler comments, and edit posts directly via post-moderation. |
+| **Initial Scope (MVP)** | • **Phase 1 (MVP – 2 Sprints, 20 REQs):** Deliver 5 complete Epics: (1) User & Account Management, (2) Craft Village Map & Discovery, (3) Social Feed & Community Sharing, (4) AI Trip Planner (Database-backed Chatbot), and (5) Content Management (CMS), piloted with 5–10 representative villages.<br>• **Excluded from MVP (for 2-Sprint feasibility):** Language learning, Quizzes/Lessons, Audio/TTS, Offline PWA, Donations/Payments, complex Vector DB/RAG, and school teaching materials.<br>• **Phase 2+:** Nationwide expansion, multi-language support (English for international tourists), direct workshop booking, and 3D/AR artifact previews. |
 
-# **4\. Product Vision**
+---
 
-| Vision Element | Specification |
-| :---- | :---- |
-| **Vision statement** | **Làng nghề Việt Nam** helps young Vietnamese audiences (ages 18–30), learners, and traditional craft artisans explore, document, and interact with authentic craft village histories, techniques, and personal stories so they can **preserve** living intangible heritage, **spread** cultural pride to the next generation, and **connect** artisans with curious learners across Vietnam. |
-| **Target users** | **Young People (Ages 18–30) & Students:** Need a trustworthy, visually compelling, and interactive platform to discover craft village origins, watch how handmade works are created, test their knowledge through quizzes/quests, and connect with real cultural experiences.**Artisans & Craft-Making Households (Heritage Custodians):** Need a respectful, low-barrier way to record their life stories, preserve endangered craft techniques, receive rightful cultural attribution, and share their passion with younger generations without needing advanced tech skills.**Educators & Cultural Curators (Secondary):** Need reliable multimedia teaching packs and editorial workflows to verify and integrate craft village heritage into educational programs. |
-| **Desired experience** | **Youth Journey:** A young user opens the app \-\> explores the **Interactive Craft Village Map** or curated collections \-\> reads/watches an immersive **Village & Artisan Story** (short process video, photo essay, historical timeline, craft glossary) \-\> completes an interactive **Quiz or Cultural Discovery Mission** to earn cultural badges \-\> bookmarks villages or engages in community challenges/artisan Q\&A.**Artisan Journey:** An artisan participates in a guided interview/recording session (via mobile-assisted intake or field curator) \-\> reviews and approves their **Artisan Heritage Profile** and step-by-step **Craft Technique Video** with clear attribution \-\> sees youth engagement, questions, and appreciation for their craft. |
-| **Initial scope** | **Phase 1 (MVP):** Web/mobile-responsive digital archive & interactive learning app piloting **5–10 representative craft villages** (prioritizing Da Nang / Quang Nam—such as Thanh Hà pottery, Non Nước stone carving, Kim Bồng carpentry—plus iconic Northern/Southern craft villages). Core modules: Digital Heritage Library, Interactive Craft Map, Artisan Story & Process Video Archive, Quizzes & Cultural Missions, and Editorial CMS with Assisted Artisan Submission.**Phase 2 & Later:** Nationwide expansion across provinces, Educator/Classroom Learning Packs, Community Cultural Challenges, direct authentic workshop discovery/booking, multilingual support (English/international visitors), and immersive AR/VR or 3D craft artifact viewing. |
+## 5. Success Criteria
 
-# **5\. Success Criteria**
+| Objective & KPI | Baseline | Target & Timeline | Measurement Method |
+| :--- | :--- | :--- | :--- |
+| **Standardized Craft Village Map Database** | 0 villages | Seed $\ge$ 5–10 villages with full coordinates, hours, activities, and costs in Sprint 1; $\ge$ 25 villages after 90 days | Count of `Active` records in the `craft_villages` table (CMS Dashboard – `REQ_20`). |
+| **Faster Discovery & Trip Planning** | ~25–30 minutes (manual search across scattered sources) | $\le$ 3 minutes to locate a village on the map and generate an AI itinerary (within 30 days of launch) | Usability Testing ($n \ge 15$ young users) & AI interaction logs. |
+| **AI Trip Planner Adoption & Save Rate** | 0% | $\ge$ 40% of logged-in users use the AI Trip Planner and save at least 1 itinerary in the first 90 days | $(\text{Users saving} \ge 1 \text{ itinerary} / \text{Total active users}) \times 100\%$ from `ai_trips` table. |
+| **Community Quality & Trust (Verification & Post-Moderation)** | No platform | 100% of Artisan accounts verified with valid business/workshop proof before badge grant; 100% of reports resolved within $\le$ 48 hours | CMS User Management (`REQ_16`) & Report Management (`REQ_19`) logs. |
+| **User & Artisan Satisfaction** | N/A | Average rating $\ge 4.2 / 5.0$ from young users and $\ge 4.5 / 5.0$ from artisans/workshop representatives | Post-MVP feedback surveys and validation interviews. |
 
-*Note: Baseline values reflect the current pre-launch state (no unified digital heritage platform exists under Apex). Post-launch targets will be recalibrated after Phase 0 qualitative validation interviews with students, teachers, and artisans.*
+---
 
-| Objective and KPI | Baseline | Target and timing | Measurement and source |
-| :---- | :---- | :---- | :---- |
-| Validate initial pain-point hypotheses via primary research (Completed qualitative interviews across 3 groups: students, teachers, artisans) | 0 interviews | \>= 15–20 structured interviews (min. 5 per group) completed before MVP design freeze (End of Week 2 / Gate 2\) | Count of documented interview transcripts and validated pain-point matrix in Apex Discovery Repository. |
-| Preserve authentic craft heritage in structured digital form (Number of verified craft village dossiers and artisan technique/story videos published) | 0 villages / 0 artisan videos | \>= 5–10 craft villages and \>= 15–20 verified artisan story/process videos live at MVP launch; \>= 25 villages within 90 days post-launch | Published and artisan-approved records count in the platform CMS database. |
-| Drive active youth learning and engagement (Quiz / Cultural Mission completion rate among active 18–30 users) | 0% (no baseline platform) | \>= 45% of registered/active youth users complete at least 1 cultural quiz or discovery mission within 90 days of MVP launch | (Users completing \>= 1 quiz or mission / Total active youth users) x 100%, tracked via in-app product analytics. |
-| Improve efficiency of finding credible craft village information (Median time to locate a verified village history, technique overview, and artisan story) | \~25–30 minutes (manual multi-site web search; to be benchmarked in usability tests) | \<= 3 minutes within 30 days of MVP launch | Median task-completion time measured via moderated usability testing (n \>= 15 youth users) and in-app search-to-view session logs. |
-| Ensure respectful, accurate representation of artisans (Artisan & community satisfaction score with how their story and craft are portrayed) | N/A (new initiative) | \>= 4.5 / 5.0 average satisfaction rating and 100% documented consent/attribution compliance within 90 days of launch | Post-publication artisan feedback survey and CMS consent/attribution audit logs. |
+## 6. Expected Solution Capabilities
 
-# **6\. Expected Solution Capabilities**
+All 20 MVP requirements (`REQ_01` – `REQ_20`) are mapped directly to Group Apex's **2-Sprint Jira (`AV`)** execution plan.
 
-| Capability | User and need | Expected result | Priority |
-| :---- | :---- | :---- | :---- |
-| **Digital Craft Village Library & Historical Archive** | Young users (18–30) and educators need a single, reliable source for craft village histories, origins, and cultural meanings. | Searchable, filterable library (by region, craft category, heritage status) with verified articles, timelines, and craft terminology glossaries. | Required for MVP |
-| **Interactive Craft Village Map & Multimedia Storytelling** | Young users need visual, intuitive navigation to discover craft villages geographically and experience their stories beyond plain text. | Interactive map of Vietnam with clickable village pins, rich photo galleries, short-form storytelling videos, and curated thematic trails. | Required for MVP |
-| **Artisan Portraits & Craft Technique Video Archive** | Artisans need their craft processes, oral histories, and personal journeys preserved; youth need authentic insight into how handmade works are made. | Dedicated Artisan Heritage Profiles (non-commercial) featuring step-by-step process videos, subtitled interviews, and explicit cultural attribution. | Required for MVP |
-| **Interactive Quizzes, Discovery Missions & Cultural Learning Packs** | Young users and students need engaging, interactive learning activities to stay motivated and retain cultural knowledge. | Bite-sized cultural lesson modules paired with interactive quizzes, exploration missions, progress tracking, and shareable cultural badges. | Required for MVP |
-| **Assisted Artisan Content Intake & Editorial Verification CMS** | Artisans (with varying digital literacy) and curators need a simple way to capture, verify, and publish stories accurately with informed consent. | Role-based CMS supporting mobile/offline field capture, structured metadata templates, consent/attribution tracking, and editorial review workflow. | Required for MVP |
-| **Interactive Cultural Challenges & Community Sharing** | Young users need social, participatory hooks to spark curiosity and share craft heritage with peers. | Periodic online cultural discovery challenges, user reflection boards, and social-ready story/badge sharing cards. | Later phase |
-| **Educator & Classroom Cultural Packs** | Teachers and university lecturers need ready-to-use, credible multimedia resources for history, arts, and local-culture classes. | Downloadable/assignable lesson bundles, student quiz links, and curriculum-aligned craft village case studies. | Later phase |
-| **AR/VR Virtual Village Tours & 3D Craft Artifact Viewer** | Young digital-native users need immersive remote ways to inspect intricate craft details and experience distant villages. | Web-based 3D artifact inspection (e.g., pottery, lacquerware, carvings) and 360-degree virtual workshop tours. | Optional proposal |
-| **Direct Artisan Connection & Authentic Workshop Discovery** | Curious learners and travelers need trustworthy ways to connect with artisans for Q\&A or authentic hands-on cultural workshops. | Verified workshop directory, moderated "Ask an Artisan" Q\&A, and non-exploitative inquiry/visit coordination. | Optional proposal |
+| Capability Group (Epic) | REQ IDs & Core Features | Expected Outcome | Sprint Plan |
+| :--- | :--- | :--- | :--- |
+| **0. Project Setup & Infra** | `AV-29` (Setup Source Code BE & Docker Infra), `AV-30` (Setup Database & Seed 5–10 sample craft villages). | Docker environment, BE/FE codebase, and relational DB with seed data ready for parallel development. | **Sprint 1** (Dec 22 – Dec 29) |
+| **1. User & Account Management** | `REQ_01` – `REQ_03` (`AV-7`, `AV-8`, `AV-9`, `AV-10`): Member & Artisan Registration (business certificate upload), Login/Logout, Personal Profile. | Secure 3-role RBAC (`Member`, `Artisan`, `Admin`) with hashed passwords and session/JWT auth. | **Sprint 1** (Dec 22 – Dec 29) |
+| **2. Craft Village Map & Discovery** | `REQ_04` – `REQ_07` (`AV-11`, `AV-12`, `AV-13`, `AV-14`): Synced Search (List & Map), Region (North–Central–South) & Craft Type Filters, Interactive Map, Village Detail Page. | Users visually explore markers sourced from `craft_villages` on the Vietnam map and view full visit info. | **Sprint 1** (Dec 22 – Dec 29) |
+| **3. Social Feed & Community Sharing** | **Sprint 1** (`REQ_08` – `REQ_12` / `AV-15` – `AV-19`): Social Feed, Proof-based Posting, Post-Moderation Management (direct edit/delete), Comments, Like/Bookmark/Share.<br>**Sprint 2** (`REQ_13`): Report inaccurate/inappropriate content. | Engaging village-anchored community running smoothly via post-moderation and community reporting. | **Sprint 1 & Sprint 2** |
+| **4. AI Trip Planner (Chatbot)** | `REQ_14` – `REQ_15`: Chat with AI to generate itineraries from real Database data (AI API / Mock API), follow-up refinements, and save itineraries to profile. | Realistic Morning/Noon/Afternoon itineraries (preventing hallucinated places) saved for real-life use. | **Sprint 2** (Dec 30 – Jan 05) |
+| **5. Content Management (CMS)** | `REQ_16` – `REQ_20`: User Management & Artisan Verification, Craft Village Data Management (coordinates, hours, costs), Post Moderation & "Verified" Badge, Report Handling, Overview Dashboard. | Admins manage the Single Source of Truth for the Map and AI while maintaining platform credibility. | **Sprint 2** (Dec 30 – Jan 05) |
 
-## **Implementation Constraints**
+### Technical Dependencies & Constraints
 
-| Constraint Area | Specific Requirements |
-| :---- | :---- |
-| **Primary Research Validation** | Final MVP feature prioritization depends on insights from qualitative interviews with students, teachers, and artisans in Discovery (Phase 0). |
-| **Ethical IP & Cultural Attribution** | All digitized stories, process videos, and artisan portraits must include documented informed consent and clear community/artisan attribution to prevent misappropriation ([VietnamPlus, Nov 2026](https://www.vietnamplus.vn/di-san-len-khong-gian-so-bao-ve-quyen-cua-cong-dong-va-nghe-nhan-the-nao-post1150453.vnp)). |
-| **Digital Literacy & Accessibility** | Senior artisans cannot be expected to self-onboard through complex dashboards; assisted editorial/field capture workflows are mandatory. |
-| **Non-Commercial Positioning** | Core UX must prioritize cultural preservation and education over e-commerce transactions so artisans are presented as heritage custodians. |
-| **Mobile-First Performance** | Must load smoothly on mid-range smartphones and variable mobile networks common among Vietnamese youth and rural craft areas. |
+| Consideration | Details |
+| :--- | :--- |
+| **Single-Source-of-Truth Map Architecture** | Base map tiles use **Leaflet + OpenStreetMap** (free) or Mapbox; 100% of markers and popup data are fetched from the system's `craft_villages` database table (seeded in Sprint 1, dynamically managed via CMS in Sprint 2). |
+| **Balanced Moderation (Post-Moderation)** | Manual approval applies to core data (Artisan verification, official village records), while community post edits use post-moderation (immediate update with *"Edited"* label, policed via Violation Reports) to avoid bottlenecks. |
+| **AI Accuracy Control** | The AI Chatbot must query the `craft_villages` table first before calling the AI Model API / Mock API; if a village is not in the DB, it politely declines and suggests available villages. |
+| **Practical Artisan Verification** | Artisan accounts require uploading a business household registration certificate or workshop proof, supporting younger family members/representatives operating on behalf of older artisans. |
+| **Non-Commercial & Mobile-First** | No shopping cart or payment gateway in MVP; responsive web UI optimized for mobile devices. |
 
-# **7\. Proposal Expectations**
+---
 
-| Area | Vendor Response Expectation |
-| :---- | :---- |
-| **Architecture and technology** | Describe the proposed system architecture (mobile-first web app / PWA or cross-platform mobile app), frontend/backend technology stack, media storage/CDN strategy for video and high-resolution imagery, interactive map engine, and rationale for maintainability and cost-efficiency. |
-| **AI, if applicable** | Specify any optional or planned AI capabilities—such as automated speech-to-text transcription and Vietnamese/English subtitling for regional artisan dialects, semantic search across the heritage archive, or an interactive cultural Q\&A assistant—strictly detailing data grounding (RAG over verified archive content only), hallucination safeguards, and mandatory human-in-the-loop editorial/artisan oversight to prevent distortion of folk knowledge. |
-| **Roadmap and MVP** | Provide a phased roadmap clearly separating Phase 0 (Discovery & Interview Validation), Phase 1 (MVP build covering the 5 Required MVP capabilities for 5–10 pilot villages), and Phase 2+ (scaling & immersive features), including concrete deliverables and acceptance criteria per phase. |
-| **Delivery and timeline** | Detail the delivery methodology (e.g., Agile/iterative sprints aligned with gated validation milestones), estimated timeline (including a rapid 6-week MVP proof-of-concept track vs. full production rollout), key dependencies (such as field content collection), and critical assumptions. |
-| **Security and scalability** | Outline role-based access controls (Public Users, Registered Learners, Field Curators, Editorial Admins), media rights/attribution protection, compliance with Vietnam's Personal Data Protection regulations (Decree 13/2023/ND-CP), backup/archival durability for cultural assets, and horizontal scaling plans as village coverage and youth traffic grow. |
-| **Integrations** | Identify third-party integrations (mapping APIs such as Mapbox/Google Maps/OpenStreetMap, video streaming/adaptive bitrate hosting, analytics, social sharing APIs) and proposed approaches for ingesting or interoperating with existing museum, provincial cultural department, or academic heritage datasets if available. |
-| **Delivery team** | Specify proposed team roles (Product Owner/BA, UI/UX Designer, Frontend/Mobile Engineer, Backend Engineer, QA, plus support needed from Apex's Content Curation & Field Research team), responsibilities, and expected weekly commitment. |
-| **Commercial proposal** | Provide a transparent pricing/effort model (broken down by Discovery, MVP Development, Content Tooling, and Ongoing Hosting/Maintenance), payment or milestone terms, infrastructure cost estimates (cloud, CDN, map/AI APIs), and key assumptions affecting budget. |
+## 7. Architecture & 2-Sprint Delivery Plan
 
-# **8\. Long-term Vision**
+| Delivery Item | Details |
+| :--- | :--- |
+| **Architecture & Tech Stack** | Responsive Web App (decoupled Frontend & Backend RESTful API), Relational Database (MySQL/PostgreSQL), Docker Compose containerization, media storage for post images/videos, and interactive map integration (Leaflet / OpenStreetMap). |
+| **AI Trip Planner Architecture** | Lightweight, 1-week-feasible integration for Sprint 2: Backend extracts keywords (village name, region, duration), queries `craft_villages` directly, and passes the structured context to an AI Model API (or Mock API) to generate the itinerary. No complex Vector DB/RAG required for MVP. |
+| **2-Sprint Roadmap (Jira: `AV`)** | • **Sprint 1 (Dec 22 – Dec 29 \| 15 work items – End User & Community Core):** Setup BE/Docker (`AV-29`) & DB + Seed Data (`AV-30`); Member/Artisan Auth & Profile (`AV-7` – `AV-10`); Search, North–Central–South Filter, Interactive Map, Village Details (`AV-11` – `AV-14`); Social Feed, Proof-based Posting, Post-Moderation Management, Comments, Like/Bookmark/Share (`AV-15` – `AV-19`).<br>*Sprint 1 Risk Mitigation:* Complete BE/DB setup + Seed Data first to unblock the team; FE builds UI in parallel with mock data; prioritize Must-haves first, keeping Should-haves (`AV-10`, `AV-19`) flexible if time is tight.<br>• **Sprint 2 (Dec 30 – Jan 05 \| 8 work items – AI & Admin CMS):** AI Trip Planner & Save Itinerary (`REQ_14`, `REQ_15`); Violation Reporting (`REQ_13`); CMS User & Artisan Approval (`REQ_16`), Village Data Management (`REQ_17`), Post Verification (`REQ_18`), Report Resolution (`REQ_19`), Overview Dashboard (`REQ_20`); End-to-end Integration Testing. |
+| **Security & RBAC** | Password hashing, Session/JWT authentication, strict 3-role authorization (`Member`, `Artisan`, `Admin`), resource ownership checks for editing/deleting posts and viewing personal itineraries, aligned with Vietnam's Personal Data Protection Decree (Decree 13/2023/ND-CP). |
+| **Delivery Team & Agile Workflow** | 6-member team running Scrum/Agile on Jira (Project Key: `AV`), GitHub feature-branch workflow linked to Jira keys (e.g., `feature/AV-11-search`), and full verification against Acceptance Criteria. |
 
-| Strategic Dimension | Vision Plan |
-| :---- | :---- |
-| **Long-term role** | Evolve from an initial pilot app into Vietnam's premier open-access **Digital Cultural Heritage Archive for Traditional Craft Villages**—serving as a living bridge between master artisans, younger generations, educational institutions, and cultural preservation organizations, directly supporting Vietnam's Cultural Industry Development Strategy to 2030 ([Làng Nghề Việt, Oct 2026](https://langngheviet.com.vn/lang-nghe-viet-trong-chuoi-gia-tri-cong-nghiep-van-hoa-37723.html)). |
-| **Growth opportunities** | **Geographic & Cultural Expansion:** Scale from 5–10 pilot villages to hundreds of recognized craft villages across all regions of Vietnam, prioritizing endangered crafts.**Education & Institutional Partnerships:** Partner with high schools, universities, museums, and local Departments of Culture to co-create accredited cultural learning packs and student field-digitization clubs.**Immersive & Global Reach:** Introduce bilingual/multilingual storytelling (English, Japanese, Korean, French) for international cultural diplomacy, alongside AR/VR workshop tours and 3D digital craft preservation.**Sustainable Cultural Ecosystem:** Enable ethical, artisan-led cultural workshops, mentorship fellowships, and creative design collaborations between young designers and traditional craft masters without compromising heritage authenticity. |
-| **Conditions for expansion** | Validated product-market-mission fit from Phase 0 interviews and Phase 1 pilot (meeting \>= 45% youth quiz/mission completion and \>= 4.5/5.0 artisan satisfaction).Proven, repeatable field-documentation and editorial verification workflow capable of onboarding new craft villages at predictable cost and quality.Secured long-term operational funding, institutional/community partnerships, and formal IP governance ensuring artisans and craft communities retain fair recognition and benefit. |
+---
 
+## 8. Long-Term Vision
+
+| Growth Pillar | Long-Term Strategic Direction |
+| :--- | :--- |
+| **Long-Term Role** | Become Vietnam's leading digital map and experiential guide for traditional craft villages, sustainably connecting young travelers, content creators, and artisan workshops across all three regions. |
+| **Growth Opportunities** | • Scale from 5–10 pilot villages to hundreds of recognized craft villages nationwide.<br>• Integrate direct workshop/visit booking with Verified Artisans.<br>• Add multi-language support (English, Japanese, Korean) for international cultural tourists.<br>• Upgrade the AI Trip Planner to support multi-village inter-provincial routes optimized for travel time and weather. |
+| **Conditions for Expansion** | • Deliver a stable MVP after 2 Sprints and achieve strong adoption ($\ge 40\%$ AI itinerary save rate; $\ge 4.2/5.0$ user satisfaction).<br>• Prove that Artisan verification and post-moderation maintain high content quality as the user base grows.<br>• Establish a network of local contributors and cultural tourism partners to keep village data continuously updated. |

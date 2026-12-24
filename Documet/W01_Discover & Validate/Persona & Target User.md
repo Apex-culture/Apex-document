@@ -1,97 +1,98 @@
-# Target User & Persona Profile
+# TARGET USER & USER PERSONA PROFILE (UPDATED VERSION)
 
-* **Project:** Vietnam Craft Villages – Connecting the Past, Spreading Traditional Values
-* **Team:** Group 3 (Apex) – Discovery & Validation Phase (Week 1 / Gate 1)
-* **Last Updated:** December 9, 2026
-* **Status:** Initial Hypothesis (Based on secondary research; pending validation through field interviews)
+* **Project:** Vietnamese Traditional Craft Village Discovery & Experience Platform (Integrated with Interactive Map, Community & AI Trip Planner)
+* **Team:** Group 3 (Apex)
+* **Last Updated:** December 24, 2026 (Synced with the 20-REQ Requirement Backlog & updated User Story Map)
+* **Status:** Refined MVP Scope (Focused on North–Central–South Map, AI Trip Planner, and Verified Community Sharing)
 
 ---
 
-## 1. Target User Segmentation
+## 1. TARGET USER SEGMENTATION
 
-The **Vietnam Craft Villages** project is positioned as a **Digital Cultural Archive and Interactive Discovery Platform**, centered on three core values: **Preserve – Spread – Connect**. Unlike e-commerce marketplaces, the platform views artisans as custodians and storytellers of cultural heritage rather than commercial sellers.
+The project is positioned as a **Discovery and Experience-Planning Platform for Vietnamese Traditional Craft Villages** (similar to TripAdvisor or Riviu, specialized for craft villages). It focuses on 3 core pillars: **Interactive North–Central–South Map**, **AI Trip Planner Chatbot**, and **Verified Community Sharing**. To ensure feasibility within 3 MVP Sprints, the target audience is streamlined into 3 distinct groups (while removing the Teacher persona and Quiz/academic features from the MVP scope).
 
-| User Segment | Role in the Ecosystem | Context & Scale | MVP Priority |
+| Target Group | System Role | Scope & Context | Priority Level |
 | :--- | :--- | :--- | :--- |
-| **Segment 1: Young Adults (18–30)** | Recipients, learners, and amplifiers of cultural values through digital experiences. | Account for 63% of craft village survey participants in Hue (HUIT Journal of Science); spend >6 hours/day online and ~2.5 hours/day on social media (VnEconomy / DataReportal). | **Primary** (MVP Core) |
-| **Segment 2: Artisans & Craft Households** | Custodians of craft knowledge, historical storytellers, and heritage torchbearers (not retailers). | Over 2.1 million workers across 1,975 recognized craft villages (VnEconomy, Sep 2025); nearly 70% of household heads lack formal technical or management training (Lang Nghe Viet, Jan 2026). | **Primary** (MVP Core) |
-| **Segment 3: Teachers / Lecturers** | Guides who integrate verified cultural materials into teaching and mentor students. | Teach the mandatory Local Education subject (35 periods/year under the 2018 General Education Program) but lack standardized teaching materials (Thua Thien Hue Newspaper / Bao Moi). | **Secondary** (Support & Phase 2) |
+| **Group 1: Young Explorers & Experience Seekers (18–30)** | `Member` (User & Experiential Traveler) | Account for 63% of craft village survey respondents in Hue (HUIT Journal of Science); 76% of Vietnamese Gen Z travelers actively seek lesser-known local destinations (Industry and Trade Magazine, 11/2026). | **Primary (MVP Core)** |
+| **Group 2: Artisans & Craft Workshop Representatives** | `Artisan` (Verified Artisan Account) | Over 2.1 million workers across 1,975 recognized craft villages (VnEconomy, 09/2025); nearly 70% of household owners lack formal technical/management training (Lang Nghe Viet, 01/2026), so they often collaborate via younger family members or workshop representatives. | **Primary (MVP Core)** |
+| **Group 3: Content Contributors & Cultural Collaborators** | `Member` (Active Contributor) | Tourism/media students, travel bloggers, or real-life visitors who help digitize craft village stories with proof/sources so both the community and artisans can spread cultural values. | **Key Contributor (MVP)** |
 
 ---
 
-## 2. Detailed User Personas
+## 2. DETAILED USER PERSONAS
 
-### Persona 1: Young Adults (18–30) – "Digital-Native Cultural Explorer"
+### PERSONA 1: YOUNG EXPLORER & EXPERIENCE SEEKER (18–30) – *"The Digital-Native Local Traveler"*
 
-* **Representative Profile:** Nguyen Minh Anh (21) – 3rd-year Communications / Design student in Da Nang.
-* **Tech Habits & Traits:** Smartphone-savvy; consumes information primarily via TikTok, YouTube, and Instagram; actively seeks niche, authentic local cultural and travel destinations (76% of Vietnamese Gen Z travelers proactively choose lesser-known destinations, according to Industry and Trade Magazine, Nov 2026).
+* **Representative Profile:** Nguyen Minh Anh (21) – 3rd-year university student in Da Nang who loves weekend experiential trips with friends.
+* **System Role:** `Member`
+* **Tech Habits:** Smartphone-savvy; regularly checks Google Maps and watches reviews on TikTok/Riviu before deciding where to go.
 
-| Dimension | Detailed Analysis |
+| Aspect | Detailed Analysis |
 | :--- | :--- |
-| **1. Goals & Tasks (Work / Study)** | • Find reliable local historical and cultural references for coursework, content creation projects, or trip planning.<br>• Explore the deeper stories behind traditional handmade crafts rather than skimming surface-level info.<br>• Preserve and share Vietnamese cultural identity with online communities from a fresh, modern perspective. |
-| **2. Pain Points & Frustrations** | • **Fragmented, unverified information:** Must piece together scattered articles, personal blogs, and short social clips without knowing which sources are historically accurate.<br>• **Dry presentation:** Official documents are often walls of text lacking process visuals, interactive maps, or engaging video storytelling.<br>• **Lack of interactivity:** Few digital experiences (quizzes, challenges, discovery maps) exist, making cultural learning feel dull and hard to sustain. |
-| **3. Expectations for the App** | • A centralized, trustworthy **Digital Library** with history, origins, and an easy-to-understand glossary of craft terms.<br>• An **Interactive Craft Village Map** to quickly browse villages by region, paired with short, aesthetic process videos and artisan stories.<br>• **Quizzes, discovery quests, and heritage badges** that turn learning into an engaging journey and are easy to share with friends. |
+| **1. Goals & Practical Needs** | • Quickly find traditional craft villages nearby or by region (North – Central – South) for weekend trips.<br>• Know practical details before visiting: address, opening hours, estimated cost, and hands-on activities available.<br>• Quickly build a realistic itinerary (Morning – Noon – Afternoon) and save it to share with friends. |
+| **2. Pain Points & Challenges** | • **Fragmented, impractical information:** Online content mostly consists of outdated articles with general history, lacking opening hours or info on whether visitors can try hands-on crafting.<br>• **Time-consuming trip planning:** Must open multiple tabs (Google Maps, TikTok, blogs) to figure out routes and timing.<br>• **Fear of fake reviews** or inaccurate local cultural information. |
+| **3. Expectations from the Platform** | • An interactive craft village map with quick filters by Region (North – Central – South) and Craft Type (pottery, silk, woodwork, etc.).<br>• Village detail pages with complete practical travel info alongside authentic reviews from the community and verified artisans.<br>• An AI Trip Planner Chatbot that generates itineraries from real database info, supports follow-up adjustments, and allows saving plans. |
 
 #### Empathy Map – Persona 1
 
 | Says | Thinks |
 | :--- | :--- |
-| *"I want to research Thanh Ha pottery or Ha Thai lacquerware for my assignment, but every website says something different—and it's all plain text, so I can't even picture how artisans make it."* | *"Traditional culture is actually fascinating when told through great visuals and videos like digital exhibitions; there's just no single reliable and engaging hub for it yet."* |
+| *"My friends and I want to visit Thanh Ha Pottery Village or Cam Ne Mat Village this weekend, but we can't find their opening hours or whether we can actually try making pottery."* | *"If there were an app with a craft village map and a one-click AI to plan a full-day trip, it would save so much research time."* |
 | **Does** | **Feels** |
-| Opens TikTok/YouTube for short craft-making clips, Googles 4–5 different websites to cross-check facts, and saves scattered screenshots on her phone. | Curious and proud when seeing intricate craftsmanship, but quickly discouraged or gives up when faced with dry, unvisualized text. |
+| Scrolls TikTok for short review clips, checks Google Maps for directions, asks in travel groups, and takes scattered notes on her phone. | Excited to explore local culture, but easily discouraged or ends up going to a café instead due to the hassle of researching and planning. |
 
 ---
 
-### Persona 2: Artisans & Craft Households – "Silent Custodian of Heritage"
+### PERSONA 2: ARTISAN & CRAFT WORKSHOP REPRESENTATIVE – *"The Heritage Keeper"*
 
-* **Representative Profile:** Mr. Tran Van Bay (62) – Traditional artisan with over 40 years of experience (representing veteran artisans across pottery, carpentry, lacquerware, and hand-embroidery villages).
-* **Tech Habits & Traits:** Dedicated his life to the family workshop; uses a smartphone at a basic level (calls, Zalo, watching YouTube); unfamiliar with video editing or social media publishing (nearly 70% of craft household heads lack formal technical/management training, Lang Nghe Viet, Jan 2026).
+* **Representative Profile:** Mr. Tran Van Bay (62) – Pottery artisan with over 40 years of experience, alongside his son Tran Minh Hung (30 – workshop representative).
+* **System Role:** `Artisan` (Verified Account)
+* **Tech Habits:** Senior artisans only use basic smartphone features (calls, Zalo); younger family members or workshop representatives are tech-savvy and assist with posting and updating information.
 
-| Dimension | Detailed Analysis |
+| Aspect | Detailed Analysis |
 | :--- | :--- |
-| **1. Goals & Tasks (Profession)** | • Maintain handmade production faithful to ancestral standards while sustaining family livelihoods.<br>• Pass down material selection secrets, crafting techniques, and village history to younger generations (90% of surveyed artisans in Hue rated cultural-historical value as "Important" or "Very Important", HUIT Journal of Science).<br>• Protect the reputation, name, and authentic identity of traditional crafts against mass-produced industrial goods. |
-| **2. Pain Points & Frustrations** | • **Fear of generational discontinuity:** Local youth leave for factory or office jobs; e.g., Quat Dong embroidery village has only 1–2 households keeping embroidery frames (Nhan Dan Newspaper, Jul 2026), while artisans in Ha Thai and Dao Thuc are aging (People's Army Newspaper, Aug 2026).<br>• **Tech and language barrier:** Unable to film, edit, write articles, or use modern media language to tell craft stories in ways young people relate to.<br>• **Commercialization pressure & IP concerns:** Many outsiders only want cheap goods or film content without giving credit, sometimes distorting craft knowledge (VietnamPlus, Nov 2026). |
-| **3. Expectations for the App** | • Be respected as a custodian and transmitter of heritage, not labeled merely as a souvenir vendor.<br>• Receive on-site filming and interview support (a simple workflow without requiring artisans to handle complex tech) to document every intricate crafting step.<br>• Ensure all published stories, visuals, and techniques undergo consent, review, and clear attribution to the artisan and craft community. |
+| **1. Goals & Practical Needs** | • Share the authentic story, crafting process, and true value of the craft village with young people and tourists.<br>• Attract visitors to experience the workshop respectfully and during proper opening hours.<br>• Protect the village's reputation against misinformation or online impersonation. |
+| **2. Pain Points & Challenges** | • **Technology barrier:** Older artisans do not know how to write articles, edit videos, or manage complex social media accounts.<br>• **Lack of an official verified channel:** Many online posts misstate crafting steps or village history, leaving artisans with no way to correct them.<br>• Visitors sometimes arrive outside working hours or misunderstand workshop experience services. |
+| **3. Expectations from the Platform** | • A clear verification process (uploading a business household registration certificate / workshop proof) to earn a **"Verified Artisan"** badge for credibility.<br>• A simple posting and editing interface so family members/representatives can easily update craft stories without complex pre-approval delays.<br>• Mechanisms to report inaccurate content or have accurate community posts labeled as **"Verified"**. |
 
 #### Empathy Map – Persona 2
 
 | Says | Thinks |
 | :--- | :--- |
-| *"I just want young people to understand the dozens of painstaking steps behind a single piece, not just look at the price tag. I'm old now—I don't know how to film or post online."* | *"If I don't share these stories, once the older generation is gone in a few years, centuries-old craft secrets will vanish completely."* |
+| *"I'm too old to post online, but if my son can help upload photos so young people know our opening hours and how pottery is made, that would be wonderful."* | *"I just hope the information shared online stays true to the craft our ancestors passed down, without misleading visitors."* |
 | **Does** | **Feels** |
-| Patiently works in the workshop every day, occasionally welcoming visiting student groups or tourists and sharing craft stories from memory. | Anxious and worried about the fading of traditional crafts, yet deeply proud and energized whenever young people genuinely listen and value his work. |
+| Welcomes visitors at the workshop and shares craft stories in person; asks his son to take photos of products and business registration papers to verify their account. | Worried about the craft fading away and hesitant about complex tech, yet proud and eager to welcome young people who genuinely want to experience the craft. |
 
 ---
 
-### Persona 3: Teachers / Lecturers – "Cultivator of Campus Culture"
+### PERSONA 3: CONTENT CONTRIBUTOR & CULTURAL COLLABORATOR – *"The Experience Storyteller"*
 
-* **Representative Profile:** Ms. Le Thu Ha (36) – History & Geography teacher also assigned to teach Local Education at a secondary/high school (or a Cultural Studies lecturer).
-* **Tech Habits & Traits:** Proficient with computers, PowerPoint, Google Classroom, presentation tools, and online quiz platforms (Kahoot/Quizizz) to design engaging lessons.
+* **Representative Profile:** Le Hoang Nam (24) – Travel blogger / recent graduate passionate about photography and local culture.
+* **System Role:** `Member` (Active Contributor)
+* **Tech Habits:** Frequently travels to real locations, shoots high-quality photos/videos, and writes detailed travel reviews on community platforms.
 
-| Dimension | Detailed Analysis |
+| Aspect | Detailed Analysis |
 | :--- | :--- |
-| **1. Goals & Tasks (Work)** | • Effectively deliver the mandatory Local Education curriculum (35 periods/year under the 2018 General Education Program) or local culture modules to foster students' love for their homeland (Thua Thien Hue Newspaper / Bao Moi).<br>• Source visual teaching materials (real-life videos, photos, artisan stories) to keep classroom lessons lively rather than purely theoretical.<br>• Organize experiential activities, group assignments, or assessments on local cultural knowledge. |
-| **2. Pain Points & Frustrations** | • **Lack of standardized, timely textbooks:** Many localities lack official textbooks or face delayed releases, forcing teachers to rely on photocopies and self-sourced materials (Education & Times Newspaper).<br>• **Multi-role workload & scattered sources:** Teachers often cover local culture and arts outside their core specialty, spending excessive time verifying materials (Vietnam Journal of Education, Oct 2026).<br>• **Difficulty organizing field trips:** Schools frequently lack funding to take entire classes to craft villages, leaving students without hands-on exposure (Thanh Hoa Newspaper). |
-| **3. Expectations for the App** | • An official, vetted digital resource hub with clear citations that she can confidently integrate into lesson plans.<br>• Ready-made cultural lesson packs, short process videos, and quiz sets to project in class or assign as self-guided homework—partially substituting costly field trips.<br>• Transparent workshop contact details to arrange online Q&A sessions or study visits when school budgets allow. |
+| **1. Goals & Practical Needs** | • Share beautiful photo sets, honest reviews, and artisan interview stories after each real-life trip.<br>• Act as a bridge helping non-tech-savvy artisans spread their craft village's image to the wider community.<br>• Interact with and answer practical questions from upcoming travelers via comments. |
+| **2. Pain Points & Challenges** | • Well-crafted posts on general social media quickly get buried in feeds and are hard to search by location or region.<br>• Lack of distinction between real-life experience posts with proof and copied/aggregated articles from the internet. |
+| **3. Expectations from the Platform** | • A clean post editor allowing users to tag the exact craft village, attach photos/videos, and include real-life proof/sources.<br>• Full control to manage and edit their own posts (post-moderation flow) and earn a **"Verified"** badge from Admins when info is accurate.<br>• Meaningful engagement (likes, bookmarks, comments, shares) from like-minded explorers. |
 
 #### Empathy Map – Persona 3
 
 | Says | Thinks |
 | :--- | :--- |
-| *"Teaching Local Education without standardized textbooks or real videos bores the students. I have to hunt down individual photos and clips online to stitch into my slides."* | *"If there were a standardized craft village archive with ready-made interactive quizzes, lessons would be far more engaging and students would remember local heritage much better."* |
+| *"I've visited so many beautiful craft villages that nobody knows about. Posting on Facebook only lasts a few days before it gets buried—a dedicated map-based platform is much better."* | *"If my real-life review gets verified and helps others easily plan their own visit, the trip becomes even more meaningful."* |
 | **Does** | **Feels** |
-| Searches across provincial websites, downloads and trims YouTube clips manually for PowerPoint slides, and writes multiple-choice quiz questions from scratch. | Overwhelmed by preparing cross-disciplinary materials alone, yet deeply passionate about helping students truly appreciate local culture. |
+| Visits workshops to talk with artisans, photographs the crafting process, writes detailed reviews with proof sources, and replies to comments asking for travel tips. | Enthusiastic about promoting Vietnamese culture; wants his real-world effort to be appreciated and easily discoverable by the community. |
 
 ---
 
-## 3. Persona-to-Feature Alignment Matrix
+## 3. PERSONA-TO-FEATURE ALIGNMENT MATRIX (20 REQS)
 
-| Core Pain Point | Affected Personas | App Feature Solution | Priority Phase |
+| Core Pain Point | Affected Persona(s) | Platform Feature Solution (Backlog) | Sprint |
 | :--- | :--- | :--- | :--- |
-| Lack of centralized, reliable info on craft village history & stories | Persona 1 (Young Adults), Persona 3 (Teachers) | **Digital Cultural Library** (History, origins, standardized terminology glossary) | MVP (Phase 1) |
-| Dry content; traditional knowledge is hard to access | Persona 1 (Young Adults), Persona 3 (Teachers) | **Interactive Craft Village Map** & Multimedia Storytelling (Photos, short videos) | MVP (Phase 1) |
-| Lack of engaging learning activities; low youth engagement | Persona 1 (Young Adults), Persona 3 (Teachers) | **Quizzes, Discovery Quests & Cultural Lesson Packs** with Heritage Badges | MVP (Phase 1) *(Classroom packs expanded in Phase 2)* |
-| Crafting techniques and artisan expertise are not preserved | Persona 2 (Artisans), Persona 1 (Young Adults) | **Craft Process Video Archive** & Artisan Portrait Interviews | MVP (Phase 1) |
-| Tech/language barriers & fear of commercialization | Persona 2 (Artisans) | **Assisted Field Collection Workflow (Field CMS)** + Consent & Artisan Attribution Mechanism | MVP (Phase 1) |
-
----
+| Fragmented craft village info, hard to search by geography | Persona 1 (Young Explorer), Persona 3 (Contributor) | Search & Filter by Region (North–Central–South), Interactive Map, Craft Village Detail Page (`REQ_04`, `REQ_05`, `REQ_06`, `REQ_07`) | Sprint 1 – 2 |
+| Time-consuming to manually build a real-life trip itinerary | Persona 1 (Young Explorer) | AI Trip Planner Chatbot powered by Database & Save Personal Itineraries (`REQ_14`, `REQ_15`) | Sprint 3 |
+| Artisans lack tech skills and fear impersonation or misinformation | Persona 2 (Artisan / Representative) | Artisan Verification Registration with business certificate (`REQ_01`, `REQ_16`), Assign "Verified" Badge (`REQ_18`) | Sprint 1 – 2 |
+| Quality reviews get buried; lack of community interaction & fact-checking | Persona 1, Persona 2, Persona 3 | Social Feed, Create Post with Proof, Post-Moderation Management, Comments, Like/Bookmark/Share, Report Violations (`REQ_08` – `REQ_13`, `REQ_19`) | Sprint 1 – 3 |
+| Map data and experience details need standardized management | All Personas (Operated by Admin) | CMS Craft Village Data Management (coordinates, hours, costs) & System Overview Dashboard (`REQ_17`, `REQ_20`) | Sprint 1 & 3 |
