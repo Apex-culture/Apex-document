@@ -23,7 +23,7 @@
 ## 2. Preconditions & Entry Points
 
 - **Entry Point:** **Trang Chi tiết Làng nghề (`REQ_07` / `US-AV3-001-001`)** — cụm 2 nút hành động nhanh **`Lập lịch trình với AI`** và **`Lưu làng nghề`**.
-- **Target Precondition:** Làng nghề đang xem ở trạng thái `status = 'PUBLISHED'`.
+- **Target Precondition:** Làng nghề đang xem ở trạng thái `status = 'ACTIVE'` và `deleted_at IS NULL`.
 - **Auth Context:**
   - **`Lập lịch trình với AI`:** Cho phép mở cho cả `Guest` và người dùng đã đăng nhập *(theo chính sách cấu hình của `REQ_14`)*.
   - **`Lưu làng nghề`:** Chỉ người dùng đã đăng nhập (`Member`, `Artisan`, `Admin`); `Guest` được nhắc đăng nhập.
@@ -35,8 +35,8 @@
 | Rule ID | Category | Rule Description |
 | :--- | :--- | :--- |
 | **BR-01** | Vị trí & Kích thước | Hiển thị nổi bật 2 nút **`Lập lịch trình với AI`** và **`Lưu làng nghề`** trên trang chi tiết làng nghề (vùng chạm tối thiểu `44×44px`). |
-| **BR-02** | Truyền ngữ cảnh AI | Khi bấm **`Lập lịch trình với AI`**, mở AI Chatbot đã nạp sẵn payload: `{ village_id, slug, name, address, region, opening_hours, suggested_duration, estimated_cost, hands_on_activities }`. |
-| **BR-03** | Đồng bộ Bookmark | **`Lưu làng nghề`** dùng chung hệ thống Bookmark (`REQ_12` / `US-AV4-002-002`) để tự động xuất hiện trong tab **`Đã lưu`** của hồ sơ (`REQ_03`). |
+| **BR-02** | Truyền ngữ cảnh AI | Khi bấm **`Lập lịch trình với AI`**, mở AI Chatbot đã nạp sẵn payload: `{ village_id, slug, name, address, province, region, opening_hours, visit_duration_minutes, estimated_cost, experiences }` (lưu phiên chat với `chat_sessions.village_id`). |
+| **BR-03** | Đồng bộ Lưu làng nghề | **`Lưu làng nghề`** lưu vào bảng **`saved_villages`** (đồng bộ với `REQ_12` / `US-AV4-002-002`) để tự động xuất hiện trong tab **`Đã lưu`** của hồ sơ (`REQ_03`). |
 | **BR-04** | Chặn Guest | `Guest` chưa đăng nhập bấm **`Lưu làng nghề`** KHÔNG được gửi request ghi lên server; hiển thị popup nhắc đăng nhập điều hướng về trang Login (`REQ_02`) kèm `returnUrl`. |
 | **BR-05** | Optimistic UI & Rollback | Với người dùng đã đăng nhập, cập nhật trạng thái nút ngay và đối chiếu response server; nếu lỗi (`5xx`, `401`, `403 ACCOUNT_LOCKED`, `404`), hoàn tác (rollback) và báo toast lỗi. |
 | **BR-06** | Chống bấm đúp | Tạm khóa nút **`Lưu làng nghề`** trong lúc request toggle đang chạy để tránh gửi lặp. |
@@ -46,7 +46,7 @@
 ## 4. User Flows
 
 ### 4.1. Happy Path — Bấm `Lập lịch trình với AI`
-1. Người dùng đang xem trang chi tiết một làng nghề `PUBLISHED`.
+1. Người dùng đang xem trang chi tiết một làng nghề `ACTIVE`.
 2. Người dùng nhấn nút **`Lập lịch trình với AI`**.
 3. Hệ thống mở AI Chatbot và nạp sẵn thông tin làng nghề hiện tại để người dùng tạo lịch trình ngay mà không cần nhập lại tên hay chi tiết.
 
@@ -81,14 +81,14 @@
 ## 6. Acceptance Criteria (`Given – When – Then`)
 
 1. **AC-01 (Happy Path — Bấm `Lập lịch trình với AI`):**  
-   **Given** người dùng đang xem trang chi tiết một làng nghề `PUBLISHED`,  
+   **Given** người dùng đang xem trang chi tiết một làng nghề `ACTIVE`,  
    **When** người dùng bấm nút **`Lập lịch trình với AI`**,  
    **Then** AI Chatbot mở ra kèm ngữ cảnh làng nghề hiện tại được nạp sẵn để tạo lịch trình ngay mà không cần nhập lại thông tin.
 
 2. **AC-02 (Happy Path — Bấm `Lưu làng nghề` khi đã đăng nhập):**  
-   **Given** `Member`, `Artisan` hoặc `Admin` đã đăng nhập đang xem chi tiết làng nghề `PUBLISHED`,  
+   **Given** `Member`, `Artisan` hoặc `Admin` đã đăng nhập đang xem chi tiết làng nghề `ACTIVE`,  
    **When** bấm **`Lưu làng nghề`** (hoặc bấm lại để bỏ lưu),  
-   **Then** trạng thái Bookmark được bật/tắt thành công, nhãn nút cập nhật ngay (`Đã lưu` / `Lưu làng nghề`) và đồng bộ với tab **`Đã lưu`** trong Profile.
+   **Then** trạng thái trong `saved_villages` được bật/tắt thành công, nhãn nút cập nhật ngay (`Đã lưu` / `Lưu làng nghề`) và đồng bộ với tab **`Đã lưu`** trong Profile.
 
 3. **AC-03 (`Guest` bấm `Lưu làng nghề`):**  
    **Given** `Guest` chưa đăng nhập đang xem trang chi tiết làng nghề,  

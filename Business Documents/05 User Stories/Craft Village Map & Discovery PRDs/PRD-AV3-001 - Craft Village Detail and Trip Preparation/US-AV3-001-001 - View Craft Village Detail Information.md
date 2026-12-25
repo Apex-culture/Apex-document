@@ -26,7 +26,7 @@
   1. **Bản đồ làng nghề / Danh sách khám phá (`REQ_04` – `REQ_06`)** — nhấn nút **`"Xem chi tiết"`** từ quick-info drawer hoặc thẻ làng nghề.
   2. **Tag Làng nghề trên Social Feed / Chi tiết bài viết (`REQ_08` / `AV-15`)**.
   3. **Tab `'Đã lưu'` trên Hồ sơ cá nhân (`REQ_03` / `REQ_12`)** hoặc **liên kết chia sẻ công khai (`REQ_12`)**.
-- **Target Precondition:** Làng nghề tồn tại trong hệ thống với `status = 'PUBLISHED'`.
+- **Target Precondition:** Làng nghề tồn tại trong bảng `craft_villages` với `status = 'ACTIVE'` và `deleted_at IS NULL`.
 - **Auth Context:** Hoạt động giống nhau cho cả `Guest` và người dùng đã đăng nhập (`Member`, `Artisan`, `Admin`).
 
 ---
@@ -35,11 +35,11 @@
 
 | Rule ID | Category | Rule Description |
 | :--- | :--- | :--- |
-| **BR-01** | Trường bắt buộc hiển thị | Ảnh bìa (`Cover Image`), Tên làng nghề, Huy hiệu **`Đã xác thực`** (khi `is_verified === true`), Lịch sử, Địa chỉ, Vùng miền, Giờ mở cửa, Thời lượng gợi ý, Chi phí dự kiến và Danh sách hoạt động trải nghiệm. |
+| **BR-01** | Trường bắt buộc hiển thị | Ảnh bìa (`cover_image_url`), Tên làng nghề (`name`), Huy hiệu **`Đã xác thực`** (khi `is_verified === true`), Lịch sử (`history`), Địa chỉ (`address`), Tỉnh/Thành (`province`), Vùng miền (`region`: `NORTH` / `CENTRAL` / `SOUTH`), Giờ mở cửa (`opening_hours`), Thời lượng gợi ý (`visit_duration_minutes`), Chi phí dự kiến (`estimated_cost`) và Danh sách hoạt động trải nghiệm (từ bảng `village_experiences`, `is_active = true`). |
 | **BR-02** | Huy hiệu Xác thực | Chỉ hiển thị huy hiệu **`Đã xác thực`** khi `is_verified === true`. |
 | **BR-03** | Phi thương mại | `estimated_cost` chỉ là chi phí tham khảo cho chuyến đi — tuyệt đối không có giỏ hàng, thanh toán, đặt vé online hay nút "Mua ngay". |
-| **BR-04** | Dữ liệu tùy chọn thiếu | Nếu `opening_hours`, `suggested_duration`, `estimated_cost`, `hands_on_activities` chưa có dữ liệu thì hiển thị `"Đang cập nhật"` hoặc ẩn gọn — không hiển thị `null`/`undefined` hay crash. |
-| **BR-05** | Kiểm soát hiển thị | Chỉ cho phép xem làng nghề ở trạng thái `PUBLISHED`. Làng nghề `DRAFT` hoặc không tồn tại trả về `404 NOT_FOUND`. |
+| **BR-04** | Dữ liệu tùy chọn thiếu | Nếu `opening_hours`, `visit_duration_minutes`, `estimated_cost` hoặc danh sách `village_experiences` chưa có dữ liệu thì hiển thị `"Đang cập nhật"` hoặc ẩn gọn — không hiển thị `null`/`undefined` hay crash. |
+| **BR-05** | Kiểm soát hiển thị | Chỉ cho phép xem làng nghề ở trạng thái `status = 'ACTIVE'` và `deleted_at IS NULL`. Làng nghề `PENDING`, `INACTIVE`, đã xóa mềm hoặc không tồn tại trả về `404 NOT_FOUND`. |
 | **BR-06** | Khám phá mở | Không yêu cầu đăng nhập để xem trang chi tiết làng nghề. |
 
 ---
@@ -47,16 +47,16 @@
 ## 4. User Flows
 
 ### 4.1. Happy Path — Xem đầy đủ thông tin làng nghề
-1. Người dùng (`Guest`, `Member`, `Artisan`, hoặc `Admin`) chọn một làng nghề `PUBLISHED` từ bản đồ, danh sách, tag bài viết hoặc liên kết chia sẻ.
+1. Người dùng (`Guest`, `Member`, `Artisan`, hoặc `Admin`) chọn một làng nghề `ACTIVE` từ bản đồ, danh sách, tag bài viết hoặc liên kết chia sẻ.
 2. Ứng dụng hiển thị trạng thái Loading skeleton trong khi tải dữ liệu chi tiết làng nghề.
-3. Giao diện render ảnh bìa, tên làng nghề, huy hiệu **`Đã xác thực`** (nếu được xác thực), lịch sử, địa chỉ, vùng miền, giờ mở cửa, thời lượng gợi ý, chi phí dự kiến và danh sách hoạt động trải nghiệm.
+3. Giao diện render ảnh bìa, tên làng nghề, huy hiệu **`Đã xác thực`** (nếu được xác thực), lịch sử, địa chỉ, tỉnh/thành, vùng miền, giờ mở cửa, thời lượng gợi ý, chi phí dự kiến và danh sách hoạt động trải nghiệm (`village_experiences`).
 
 ### 4.2. Alternate Flow — Làng nghề thiếu metadata tùy chọn
-1. Làng nghề `PUBLISHED` chưa được cập nhật `opening_hours`, `suggested_duration`, `estimated_cost` hoặc `hands_on_activities`.
+1. Làng nghề `ACTIVE` chưa được cập nhật `opening_hours`, `visit_duration_minutes`, `estimated_cost` hoặc chưa có bản ghi `village_experiences`.
 2. Hệ thống hiển thị nhãn `"Đang cập nhật"` gọn gàng thay vì `null`/`undefined` và giữ nguyên bố cục trang.
 
 ### 4.3. Error Flows — Không tìm thấy (`404`) hoặc lỗi mạng
-1. **Không tìm thấy / `DRAFT` (`404`):** Hiển thị màn hình `"Không tìm thấy làng nghề"` kèm nút quay lại bản đồ/khám phá.
+1. **Không tìm thấy / `PENDING` / `INACTIVE` (`404`):** Hiển thị màn hình `"Không tìm thấy làng nghề"` kèm nút quay lại bản đồ/khám phá.
 2. **Lỗi mạng / `5xx`:** Hiển thị Error State kèm nút **`Thử lại` (`Retry`)**.
 
 ---
@@ -76,9 +76,9 @@
 ## 6. Acceptance Criteria (`Given – When – Then`)
 
 1. **AC-01 (Happy Path — Hiển thị đầy đủ thông tin làng nghề):**  
-   **Given** tồn tại một làng nghề ở trạng thái `PUBLISHED` với đầy đủ metadata,  
+   **Given** tồn tại một làng nghề ở trạng thái `ACTIVE` với đầy đủ metadata,  
    **When** người dùng mở trang chi tiết làng nghề,  
-   **Then** hệ thống hiển thị Ảnh bìa, Tên làng nghề, Huy hiệu **`Đã xác thực`** (nếu `is_verified === true`), Lịch sử, Địa chỉ, Vùng miền, Giờ mở cửa, Thời lượng gợi ý, Chi phí dự kiến và Danh sách hoạt động trải nghiệm.
+   **Then** hệ thống hiển thị Ảnh bìa, Tên làng nghề, Huy hiệu **`Đã xác thực`** (nếu `is_verified === true`), Lịch sử, Địa chỉ, Tỉnh/Thành, Vùng miền, Giờ mở cửa, Thời lượng gợi ý, Chi phí dự kiến và Danh sách hoạt động trải nghiệm (`village_experiences`).
 
 2. **AC-02 (Huy hiệu xác thực đúng điều kiện):**  
    **Given** làng nghề có `is_verified = false`,  
@@ -86,12 +86,12 @@
    **Then** huy hiệu **`Đã xác thực`** không hiển thị.
 
 3. **AC-03 (Thiếu metadata tùy chọn):**  
-   **Given** làng nghề `PUBLISHED` bị trống `opening_hours` hoặc `estimated_cost`,  
+   **Given** làng nghề `ACTIVE` bị trống `opening_hours` hoặc `estimated_cost`,  
    **When** trang chi tiết render,  
    **Then** các trường thiếu hiển thị `"Đang cập nhật"` mà không vỡ giao diện hoặc hiện `null`/`undefined`.
 
-4. **AC-04 (Không tìm thấy / làng nghề chưa xuất bản — `404`):**  
-   **Given** người dùng truy cập slug không hợp lệ hoặc làng nghề `DRAFT`,  
+4. **AC-04 (Không tìm thấy / làng nghề không hoạt động — `404`):**  
+   **Given** người dùng truy cập slug không hợp lệ hoặc làng nghề `PENDING` / `INACTIVE` / đã xóa mềm,  
    **When** hệ thống trả `404 NOT_FOUND`,  
    **Then** hiển thị màn hình `"Không tìm thấy làng nghề"` kèm nút quay lại bản đồ/khám phá.
 
@@ -106,9 +106,9 @@
 
 | Test ID | Scenario | Expected Result |
 | :--- | :--- | :--- |
-| `TC-VLD-01` | `Guest` mở làng nghề `PUBLISHED` đầy đủ thông tin | Hiển thị đủ ảnh bìa, tên, huy hiệu (nếu verified), lịch sử, địa chỉ, giờ mở cửa, chi phí dự kiến, hoạt động |
+| `TC-VLD-01` | `Guest` mở làng nghề `ACTIVE` đầy đủ thông tin | Hiển thị đủ ảnh bìa, tên, huy hiệu (nếu verified), lịch sử, địa chỉ, giờ mở cửa, chi phí dự kiến, hoạt động |
 | `TC-VLD-02` | Mở làng nghề có `is_verified = false` | Không hiển thị huy hiệu **`Đã xác thực`** |
 | `TC-VLD-03` | Mở làng nghề thiếu `opening_hours` / `estimated_cost` | Hiển thị `"Đang cập nhật"`, không crash / không hiện `null` |
 | `TC-VLD-04` | Kiểm tra không có nút đặt vé/giỏ hàng/thanh toán | Chỉ hiển thị chi phí tham khảo, không có luồng e-commerce |
-| `TC-VLD-05` | Truy cập URL của làng nghề `DRAFT` hoặc slug sai | Hiện màn hình `404` `"Không tìm thấy làng nghề"` + nút quay lại |
+| `TC-VLD-05` | Truy cập URL của làng nghề `PENDING` / `INACTIVE` hoặc slug sai | Hiện màn hình `404` `"Không tìm thấy làng nghề"` + nút quay lại |
 | `TC-VLD-06` | Giả lập lỗi mạng / `5xx` khi tải trang | Hiện Error State kèm nút **`Thử lại`** hoạt động được |

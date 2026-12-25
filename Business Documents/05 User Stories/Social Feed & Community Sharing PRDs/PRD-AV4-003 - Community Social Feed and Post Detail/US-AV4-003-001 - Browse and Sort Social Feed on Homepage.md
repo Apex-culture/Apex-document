@@ -32,10 +32,10 @@
 
 | Rule ID | Category | Rule Description |
 | :--- | :--- | :--- |
-| **BR-01** | Kiểm soát hiển thị | Chỉ trả về các bài viết `status = 'PUBLISHED'`. Bài `DRAFT`, `PENDING`, `HIDDEN`, `REJECTED` tuyệt đối không xuất hiện trên bảng tin công khai. |
-| **BR-02** | Thành phần Post Card | Mỗi thẻ bài hiển thị đủ: **Tác giả** (kèm badge **`Nghệ nhân`** / **`Nghệ nhân xác thực`** nếu `author.is_verified_artisan === true`), **Timestamp**, tag **Làng nghề**, tag **Vùng miền**, **Tiêu đề**, **Ảnh/Video** (nếu có), **`likes_count`**, và **`comments_count`**. |
+| **BR-01** | Kiểm soát hiển thị | Chỉ trả về các bài viết `status = 'PUBLISHED'` và `deleted_at IS NULL` (theo `PostStatus` trong `Apex-Backend/prisma/schema.prisma`). Bài `PRIVATE` hoặc đã xóa mềm tuyệt đối không xuất hiện trên bảng tin công khai. |
+| **BR-02** | Thành phần Post Card | Mỗi thẻ bài hiển thị đủ: **Tác giả** (kèm badge **`Nghệ nhân`** / **`Nghệ nhân xác thực`** nếu tác giả có `artisan_profile.verification_status === 'APPROVED'`), **Timestamp**, tag **Làng nghề**, tag **Vùng miền**, **Tiêu đề**, **Ảnh/Video** (`post_media`: `IMAGE` / `VIDEO`, nếu có), **`likes_count`**, và **`comments_count`** (kèm `shares_count` khi hiển thị). |
 | **BR-03** | Sắp xếp | Mặc định là **`Mới nhất`** (`published_at DESC`). **`Nổi bật nhất`** sắp xếp theo độ phổ biến (`likes_count + comments_count DESC`, tie-breaker `published_at DESC`). Đổi chế độ sort sẽ reset `page = 1`. |
-| **BR-04** | Quyền riêng tư | Thông tin tác giả công khai chỉ gồm `{ id, full_name, avatar_url, role, is_verified_artisan }` (tuân thủ Nghị định 13/2023/NĐ-CP). |
+| **BR-04** | Quyền riêng tư | Thông tin tác giả công khai chỉ gồm `{ id, full_name, avatar_url, role, is_verified_artisan }` — không lộ `email`, `phone_number`, `password_hash`, `business_license_url` (Nghị định 13/2023/NĐ-CP). |
 | **BR-05** | Bộ đếm không `null` | `likes_count` và `comments_count` khi chưa có tương tác hiển thị là `0` (không hiển thị `null`/`undefined`). |
 | **BR-06** | Khám phá mở | Không yêu cầu đăng nhập để lướt và sắp xếp bảng tin. |
 
@@ -88,8 +88,8 @@
    **When** Post Card render,  
    **Then** badge **`Nghệ nhân`** hiển thị cạnh tên tác giả; bài của `MEMBER` thường không hiện badge này.
 
-4. **AC-04 (Ẩn bài chưa xuất bản):**  
-   **Given** trong hệ thống có bài ở trạng thái `DRAFT`, `PENDING`, `HIDDEN`, `REJECTED`,  
+4. **AC-04 (Ẩn bài không công khai):**  
+   **Given** trong hệ thống có bài ở trạng thái `PRIVATE` hoặc đã xóa mềm (`deleted_at IS NOT NULL`),  
    **When** tải bảng tin trang chủ,  
    **Then** các bài này tuyệt đối không xuất hiện.
 
@@ -106,6 +106,6 @@
 | `TC-FED-01` | `Guest` mở trang chủ có bài `PUBLISHED` | Hiện danh sách bài sắp xếp **`Mới nhất`**, đủ metadata, không yêu cầu login |
 | `TC-FED-02` | Chuyển sort sang **`Nổi bật nhất`** | Reset `page = 1`, bài tương tác cao hiển thị lên đầu |
 | `TC-FED-03` | Bài của Nghệ nhân xác thực vs Member thường | Nghệ nhân có badge **`Nghệ nhân`**, Member không có |
-| `TC-FED-04` | Bài ở trạng thái `DRAFT`/`PENDING`/`HIDDEN` | Không xuất hiện trên bảng tin công khai |
+| `TC-FED-04` | Bài ở trạng thái `PRIVATE` hoặc đã xóa mềm | Không xuất hiện trên bảng tin công khai |
 | `TC-FED-05` | Chưa có bài nào được xuất bản | Hiển thị Empty State, không để trang trắng |
 | `TC-FED-06` | Giả lập lỗi mạng / `5xx` khi tải feed | Hiển thị Error State kèm nút **`Thử lại`** |
