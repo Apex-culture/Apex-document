@@ -23,7 +23,7 @@
 ## 2. Preconditions & Entry Points
 
 - **Entry Point:** **Trang Chi tiết Làng nghề (`REQ_07` / `US-AV3-001-001`)** — khu vực **Bài viết cộng đồng** bên dưới phần thông tin làng nghề.
-- **Target Precondition:** Làng nghề đang xem ở trạng thái `status = 'PUBLISHED'`.
+- **Target Precondition:** Làng nghề đang xem ở trạng thái `status = 'ACTIVE'` và `deleted_at IS NULL`.
 - **Auth Context:** Hoạt động cho cả `Guest` và người dùng đã đăng nhập (`Member`, `Artisan`, `Admin`).
 
 ---
@@ -32,18 +32,18 @@
 
 | Rule ID | Category | Rule Description |
 | :--- | :--- | :--- |
-| **BR-01** | Phạm vi bài viết gắn tag | Bên dưới phần thông tin làng nghề, chỉ hiển thị các bài viết `PUBLISHED` có `village_id === currentVillage.id`, tái sử dụng component Post Card từ `PRD-AV4-003` (`REQ_08`). |
+| **BR-01** | Phạm vi bài viết gắn tag | Bên dưới phần thông tin làng nghề, chỉ hiển thị các bài viết `status = 'PUBLISHED'` (`deleted_at IS NULL`) có `village_id === currentVillage.id`, tái sử dụng component Post Card từ `PRD-AV4-003` (`REQ_08`). |
 | **BR-02** | Điều hướng | Nhấn vào bài viết gắn tag sẽ mở trang Chi tiết Bài viết (`US-AV4-003-003`). |
-| **BR-03** | Tự động tăng `view_count` | Khi tải thành công trang chi tiết làng nghề `PUBLISHED`, tự động ghi nhận tăng `view_count` thêm `+1` theo cơ chế nguyên tử (atomic increment). |
+| **BR-03** | Tự động tăng `view_count` | Khi tải thành công trang chi tiết làng nghề `ACTIVE`, tự động ghi nhận tăng `craft_villages.view_count` thêm `+1` theo cơ chế nguyên tử (atomic increment). |
 | **BR-04** | Cô lập lỗi | Nếu quá trình tăng `view_count` hoặc tải bài viết gắn tag gặp lỗi, KHÔNG được chặn hoặc làm hỏng phần thông tin chi tiết làng nghề phía trên. |
-| **BR-05** | Không tăng cho `DRAFT` | Không tăng `view_count` với làng nghề không tồn tại hoặc đang ở trạng thái `DRAFT` (`404 NOT_FOUND`). |
+| **BR-05** | Không tăng cho làng không hoạt động | Không tăng `view_count` với làng nghề không tồn tại hoặc đang ở trạng thái `PENDING` / `INACTIVE` / đã xóa mềm (`404 NOT_FOUND`). |
 
 ---
 
 ## 4. User Flows
 
 ### 4.1. Happy Path — Xem bài viết gắn tag & tăng lượt xem
-1. Người dùng mở thành công trang chi tiết một làng nghề `PUBLISHED`.
+1. Người dùng mở thành công trang chi tiết một làng nghề `ACTIVE`.
 2. Ứng dụng tự động ghi nhận tăng `view_count` `+1` ở chế độ chạy nền (fire-and-forget).
 3. Người dùng cuộn xuống khu vực bài viết cộng đồng bên dưới để xem danh sách bài viết & ảnh gắn tag làng nghề (hiển thị bằng Post Card dùng chung).
 4. Nhấn vào một thẻ bài viết để mở trang Chi tiết Bài viết (`US-AV4-003-003`).
@@ -82,7 +82,7 @@
    **Then** hiển thị thông báo thân thiện `"Chưa có bài viết cộng đồng nào về làng nghề này."`.
 
 3. **AC-03 (Tự động tăng lượt xem — `view_count`):**  
-   **Given** người dùng mở trang chi tiết một làng nghề `PUBLISHED`,  
+   **Given** người dùng mở trang chi tiết một làng nghề `ACTIVE`,  
    **When** dữ liệu chi tiết tải thành công,  
    **Then** hệ thống tự động tăng `craft_villages.view_count` thêm `+1`.
 
@@ -91,8 +91,8 @@
    **When** người dùng xem trang chi tiết,  
    **Then** nội dung làng nghề vẫn hiển thị bình thường, không bật popup lỗi chặn thao tác.
 
-5. **AC-05 (Không tăng `view_count` cho làng nghề `DRAFT`):**  
-   **Given** người dùng truy cập URL làng nghề `DRAFT` hoặc không tồn tại,  
+5. **AC-05 (Không tăng `view_count` cho làng nghề không hoạt động):**  
+   **Given** người dùng truy cập URL làng nghề `PENDING` / `INACTIVE` hoặc không tồn tại,  
    **When** trang xử lý,  
    **Then** `view_count` không bị tăng.
 
@@ -102,9 +102,9 @@
 
 | Test ID | Scenario | Expected Result |
 | :--- | :--- | :--- |
-| `TC-VCP-01` | Làng nghề có 3 bài `PUBLISHED` và 1 bài `PENDING` gắn tag | Chỉ hiển thị đúng 3 bài `PUBLISHED` bằng Post Card dùng chung |
+| `TC-VCP-01` | Làng nghề có 3 bài `PUBLISHED` và 1 bài `PRIVATE` gắn tag | Chỉ hiển thị đúng 3 bài `PUBLISHED` bằng Post Card dùng chung |
 | `TC-VCP-02` | Nhấn vào 1 bài viết gắn tag | Điều hướng sang trang Chi tiết Bài viết (`US-AV4-003-003`) |
 | `TC-VCP-03` | Làng nghề chưa có bài viết nào | Hiển thị Empty State thân thiện |
-| `TC-VCP-04` | Mở trang chi tiết làng nghề `PUBLISHED` | `view_count` tăng thêm `+1` |
+| `TC-VCP-04` | Mở trang chi tiết làng nghề `ACTIVE` | `view_count` tăng thêm `+1` |
 | `TC-VCP-05` | Giả lập lỗi API tăng `view_count` | Nội dung chi tiết làng nghề vẫn hiển thị bình thường, không chặn UI |
 | `TC-VCP-06` | Giả lập lỗi API tải bài viết gắn tag | Hiện nút **`Thử lại`** riêng trong khu vực bài viết, thông tin phía trên không mất |

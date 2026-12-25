@@ -35,11 +35,11 @@
 
 | Rule ID | Category | Rule Description |
 | :--- | :--- | :--- |
-| **BR-01** | Nội dung đầy đủ | Hiển thị trọn vẹn `title`, `content` (không bị cắt), `media_urls` độ phân giải đầy đủ, `Timestamp`, tag `Village` & `Region`, `Author` (kèm badge **`Nghệ nhân`** nếu `is_verified_artisan === true`), `likes_count` và `comments_count`. |
-| **BR-02** | Khu vực tích hợp | Gắn thanh **3 nút tương tác** dùng chung (`REQ_12` / `PRD-AV4-002`: Thích, Lưu, Chia sẻ) và **Khu vực Bình luận** (`REQ_11` / `PRD-AV4-001`). |
-| **BR-03** | Chặn bài chưa xuất bản | Truy cập bài không tồn tại hoặc không phải `PUBLISHED` (`DRAFT`, `PENDING`, `HIDDEN`, `REJECTED`) bắt buộc trả `404 NOT_FOUND`. |
+| **BR-01** | Nội dung đầy đủ | Hiển thị trọn vẹn `title`, `content` (không bị cắt), media từ `post_media` (`IMAGE` / `VIDEO`) độ phân giải đầy đủ, `Timestamp`, tag `Village` & `Region`, `Author` (kèm badge **`Nghệ nhân`** nếu đã xác thực), `likes_count`, `comments_count` và `shares_count`. |
+| **BR-02** | Khu vực tích hợp | Gắn thanh **3 nút tương tác** dùng chung (`REQ_12` / `PRD-AV4-002`: Thích, Lưu, Chia sẻ — đồng bộ `post_likes`, `post_bookmarks`, `post_shares`) và **Khu vực Bình luận** (`REQ_11` / `PRD-AV4-001`). |
+| **BR-03** | Chặn bài không công khai | Truy cập bài không tồn tại, đã xóa mềm (`deleted_at IS NOT NULL`) hoặc `status = 'PRIVATE'` (không phải chủ bài viết) bắt buộc trả `404 NOT_FOUND`. |
 | **BR-04** | Điều hướng chéo | Nhấn vào tag **Làng nghề** trên trang Chi tiết Bài viết sẽ điều hướng sang trang Chi tiết Làng nghề tương ứng (`REQ_07` / `PRD-AV3-001`). |
-| **BR-05** | Quyền riêng tư | Tuyệt đối không lộ `email`, `phone`, `password_hash`, `business_license_url` của tác giả. |
+| **BR-05** | Quyền riêng tư | Tuyệt đối không lộ `email`, `phone_number`, `password_hash`, `business_license_url` của tác giả. |
 
 ---
 
@@ -55,7 +55,7 @@
 2. Ứng dụng điều hướng sang trang Chi tiết Làng nghề tương ứng (`REQ_07` / `PRD-AV3-001`).
 
 ### 4.3. Error Flows — Không tìm thấy (`404`) hoặc lỗi mạng
-1. **Bài không tồn tại / chưa xuất bản (`404`):** Hiển thị màn hình `"Không tìm thấy bài viết"` kèm nút quay lại bảng tin trang chủ.
+1. **Bài không tồn tại / `PRIVATE` / đã xóa mềm (`404`):** Hiển thị màn hình `"Không tìm thấy bài viết"` kèm nút quay lại bảng tin trang chủ.
 2. **Lỗi mạng / `5xx`:** Hiển thị Error State kèm nút **`Thử lại` (`Retry`)**.
 
 ---
@@ -84,8 +84,8 @@
    **When** người dùng nhấn vào **tag Làng nghề**,  
    **Then** ứng dụng điều hướng sang trang Chi tiết Làng nghề (`REQ_07` / `PRD-AV3-001`).
 
-3. **AC-03 (Không tìm thấy / bài chưa xuất bản — `404`):**  
-   **Given** người dùng truy cập URL của bài đã xóa, không tồn tại hoặc chưa `PUBLISHED`,  
+3. **AC-03 (Không tìm thấy / bài `PRIVATE` — `404`):**  
+   **Given** người dùng truy cập URL của bài đã xóa, không tồn tại hoặc đang ở trạng thái `PRIVATE`,  
    **When** hệ thống trả `404 NOT_FOUND`,  
    **Then** hiển thị màn hình `"Không tìm thấy bài viết"` kèm nút quay lại bảng tin trang chủ.
 
@@ -108,6 +108,6 @@
 | `TC-PDT-01` | Nhấn Post Card `PUBLISHED` từ trang chủ | Hiện đủ tiêu đề, nội dung đầy đủ, media, tác giả, tag, Action Bar & Bình luận |
 | `TC-PDT-02` | Bài viết của Nghệ nhân xác thực | Hiển thị badge **`Nghệ nhân`** bên cạnh tên tác giả |
 | `TC-PDT-03` | Nhấn vào tag Làng nghề trên trang chi tiết | Điều hướng đúng sang trang Chi tiết Làng nghề (`PRD-AV3-001`) |
-| `TC-PDT-04` | Truy cập URL của bài `DRAFT` / `HIDDEN` / ID sai | Hiện màn hình `404` `"Không tìm thấy bài viết"` + nút quay lại |
+| `TC-PDT-04` | Truy cập URL của bài `PRIVATE` / đã xóa mềm / ID sai | Hiện màn hình `404` `"Không tìm thấy bài viết"` + nút quay lại |
 | `TC-PDT-05` | Giả lập lỗi mạng / `5xx` khi tải bài viết | Hiện Error State kèm nút **`Thử lại`** |
 | `TC-PDT-06` | Kiểm tra dữ liệu tác giả hiển thị | Không có thông tin nhạy cảm (`email`, `phone`, v.v.) |
