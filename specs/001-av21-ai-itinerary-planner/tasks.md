@@ -2,7 +2,7 @@
 
 **Input**: Design documents from `/specs/001-av21-ai-itinerary-planner/`  
 **Prerequisites**: `plan.md`, `spec.md`  
-**Status**: Completed & pushed (`Apex-Backend`: `ca29ab3`, `Apex-Frontend`: `b8a3ed6`) — **not merged**
+**Status**: Completed & merged into `develop` (`Apex-Backend`: PR #22 `cdca459`; `Apex-Frontend`: `b8a3ed6` / PR #39 `80e7e8b`)
 
 ## Phase 1: Setup & Configuration
 

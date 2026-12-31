@@ -2,7 +2,7 @@
 
 **Input**: Design documents from `/specs/002-av22-refine-save-itineraries/`  
 **Prerequisites**: `plan.md`, `spec.md`, completed `AV-21` branches  
-**Status**: Completed & pushed (`Apex-Backend`: `871161c`, `Apex-Frontend`: `726d82d`) — **not merged**
+**Status**: Completed — `Apex-Frontend` merged into `develop` (PR #33 `093d981`, v2 PR #39 `80e7e8b`); `Apex-Backend` branch `feat/api-save-itineraries` (`871161c`) not merged directly (v2 merged via PR #30 `fd795e1` on `develop`)
 
 ## Phase 1: User Story 1 — Follow-up Itinerary Refinement (P1)
 
